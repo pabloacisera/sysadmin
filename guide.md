@@ -31,6 +31,7 @@ __Operaciones (ops)__:
   - [SOP-001: Respaldo de datos previo a formateo o mantenimiento planificado](./ops/sop/SOP-001-backup-pre-mantenimiento.md)
   - [SOP-002: Despliegue de servicio Systemd a nivel de sistema (Root)](./ops/sop/SOP-002-despliegue-servicio-root.md)
   - [SOP-003: Creación de servicio Systemd a nivel de usuario (`systemd --user`)](./ops/sop/SOP-003-despliegue-servicio-user.md)
+  - [SOP-004: Configuración y persistencia de cliente Input Leap en Windows](./ops/sop/SOP-004-cliente-input-leap-windows.md)
 - Incidentes:
   - [INC-2026-12: Pérdida total de salida de audio (PulseAudio / ALSA)](./ops/incidents/inc-2026-12-audio-alc887.md)
 - Bitácoras de turno:
