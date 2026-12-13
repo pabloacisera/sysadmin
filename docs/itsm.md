@@ -1,4 +1,4 @@
-# Gestión de Tickets e Introducción Práctica a ITSM / ITIL
+# ITSM, ITIL y Gestión de Tickets
 
 **ITSM (IT Service Management):** Significa *Gestión de Servicios de Tecnologías de la Información*. Es la disciplina y el conjunto de prácticas que definen cómo un equipo de sistemas diseña, entrega, administra y da soporte a los servicios de TI que usan los clientes o empleados.
 
@@ -26,7 +26,7 @@ En ITSM no se mezclan las emergencias con los pedidos rutinarios. Todo ticket de
 | **Solicitud de Servicio** | `REQ` | Pedido rutinario, planificado y preaprobado por parte de un usuario o equipo. | Alta de un nuevo subdominio con SSL, creación de usuario SSH o entrega de credenciales. | Se ejecuta siguiendo un **SOP** (`/ops/sops`) paso a paso. |
 | **Cambio** | `CHG` | Modificación planificada de riesgo sobre sistemas o infraestructura en producción. | Actualización mayor de PostgreSQL 15 a PostgreSQL 17 o migración de servidor. | Exige aprobar un **RFC / Registro de Cambio** (`/ops/changes`) con plan de *rollback*. |
 
-> **Nota sobre flujos dinámicos:** Esta tabla resume qué documento suele corresponder a cada pilar, pero en ITIL real los pilares **se encadenan según el caso**: por ejemplo, un `INC` repetitivo puede escalar a un `PRB` (Post-Mortem), derivar en un nuevo `SOP` o `CHG` preventivo y quedar registrado en la bitácora (como en [`INC-012`](../../ops/tickets/pendients/INC-012.md)). En herramientas como Jira, ServiceNow o GLPI esos enlaces se crean en la propia plataforma; en este repositorio (*Docs-as-Code*) se trazan en el bloque `## Metadatos` como se explica en [Documentación — Parte III](../documentation.md#parte-iii-flujos-operativos-dinámicos-y-trazabilidad-documental).
+> **Nota sobre flujos dinámicos:** Esta tabla resume qué documento suele corresponder a cada pilar, pero en ITIL real los pilares **se encadenan según el caso**: por ejemplo, un `INC` repetitivo puede escalar a un `PRB` (Post-Mortem), derivar en un nuevo `SOP` o `CHG` preventivo y quedar registrado en la bitácora (como en [`INC-012`](../ops/tickets/pendients/INC-012.md)). En herramientas como Jira, ServiceNow o GLPI esos enlaces se crean en la propia plataforma; en este repositorio (*Docs-as-Code*) se trazan en el bloque `## Metadatos` como se explica en [Documentación — Parte III](./documentation.md#parte-iii-flujos-operativos-dinámicos-y-trazabilidad-documental).
 
 ---
 

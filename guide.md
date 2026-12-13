@@ -2,13 +2,13 @@
 
 1. [Nociones Generales](./docs/sysadmin.md)
 2. [Documentación](./docs/documentation.md)
+3. [ITSM, ITIL y Gestión de Tickets](./docs/itsm.md)
 
 __Guias__:
 
 - [Instalar programas locales y remotos](./docs/guides/software-installation.md)
 - [Auto-hospedaje de servicios web](./docs/guides/self-hosting-web-services.md)
 - [Resolver problemas de audio](./docs/guides/audio-troubleshooting.md)
-- [Tickets](./docs/itsm(IT%20Service%20Managment)/tickets.md)
 - [Ruta de estudio de redes (NetAcad)](./docs/network/guide.md)
 
 __Herramientas (tools)__:

@@ -12,7 +12,7 @@ sysadmin/
 ├── guide.md               # índice del curso (qué se ve y en qué orden)
 ├── docs/                  # teoría y documentación conceptual
 │   ├── guides/            # guías prácticas, how-to y referencia
-│   ├── itsm(IT Service Managment)/  # tickets, SLA y procesos de soporte
+│   ├── itsm.md            # ITSM, ITIL, tickets, SLA y procesos de soporte
 │   └── network/           # ruta de estudio de redes
 ├── ops/                   # documentación operativa real
 │   ├── incidents/         # reportes post-mortem de incidentes
@@ -37,7 +37,7 @@ sysadmin/
 | Runbook, SOP, incidente o bitácora real | `ops/<tipo>/` | `ops/runbooks/RB-001-x11-screen-capture.md` |
 | Imágenes ISO, instaladores y checksums | `resources/` | `resources/systemrescue-13.03-amd64.iso` |
 | Taller o ejercicio integrador | `workshop/` | `workshop/taller_redes_lan_caddy_tailscale-v2.md` |
-| Ticket, SLA o proceso de soporte | `docs/itsm(IT Service Managment)/` | `docs/itsm(IT Service Managment)/tickets.md` |
+| Teoría de ITSM, ITIL, tickets o SLA | `docs/` (o `docs/itsm/` si crece a múltiples archivos) | `docs/itsm.md` |
 
 ## Cómo distinguir Tool vs. Guide vs. Runbook vs. SOP
 
@@ -127,9 +127,9 @@ Por eso:
 1. Crear el archivo en `workshop/`.
 2. Agregarlo a `guide.md`.
 
-### Nuevo ticket, SLA o proceso
+### Nuevo contenido de ITSM, SLA o proceso teórico
 
-1. Crear el archivo en `docs/itsm(IT Service Managment)/` (o `ops/tickets/` para tickets operativos).
+1. Agregarlo en `docs/itsm.md` (o crear `docs/itsm/` si crece a múltiples archivos, y `ops/tickets/` para tickets operativos reales).
 2. Agregarlo a `guide.md`.
 
 ### Cómo conectar documentos de distintas áreas sobre un mismo tema

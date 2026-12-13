@@ -359,4 +359,4 @@ Para conectar los incidentes, runbooks y bitácoras con una trazabilidad real, s
 * **Redmine:** Enfocado en gestión de proyectos y seguimiento de incidencias (*issues*), muy flexible para equipos técnicos.
 * **GitHub Issues / GitLab Issues:** Alternativa gratuita en la nube ideal si toda la documentación `/docs` y `/ops` ya vive en un repositorio Git, permitiendo enlazar tickets directamente con commits y archivos Markdown.
 
-> **Próxima lección:** Antes de avanzar con el despliegue y automatización de la infraestructura, estudiaremos en detalle [**Sistemas de Tickets**](<./itsm(IT Service Managment)/tickets.md>): su ciclo de vida, clasificación (Incidentes, Requerimientos, Problemas y Cambios), niveles de severidad/SLA y su flujo de trabajo práctico.
+> **Próxima lección:** Antes de avanzar con el despliegue y automatización de la infraestructura, estudiaremos en detalle [**ITSM, ITIL y Gestión de Tickets**](./itsm.md): la clasificación de tickets (Incidentes, Requerimientos, Problemas y Cambios), su ciclo de vida, niveles de severidad/SLA y su flujo de trabajo práctico.
