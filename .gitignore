@@ -1,0 +1,3 @@
+# Imágenes ISO e instaladores pesados (se conservan solo sus checksums en resources/)
+*.iso
+*.img
