@@ -26,18 +26,19 @@
    tee ~/.config/systemd/user/input-leap-server.service > /dev/null << 'EOF'
    [Unit]
    Description=Input Leap KVM Server (User Session)
-   After=graphical-session.target
-   PartOf=graphical-session.target
-
+   After=default.target
+   
    [Service]
    Type=simple
    Environment="DISPLAY=:0"
+   Environment="XAUTHORITY=/home/pablo-srv/.Xauthority"
+   ExecStartPre=/bin/sh -c 'until xset q >/dev/null 2>&1; do sleep 1; done'
    ExecStart=/usr/local/bin/input-leaps -f --disable-crypto --config /home/pablo-srv/.config/InputLeap/server.conf
-   Restart=on-failure
-   RestartSec=5
-
+   Restart=always
+   RestartSec=3
+   
    [Install]
-   WantedBy=graphical-session.target
+   WantedBy=default.target
    EOF
    ```
 3. **Recargar el demonio de usuario y habilitar el arranque automático:**
