@@ -1,8 +1,8 @@
 # Guía de estudio: Administrador de Sistemas (SysAdmin)
 
 1. [Nociones Generales](./docs/sysadmin.md)
-2. [Documentación](./docs/documentation.md)
-3. [ITSM, ITIL y Gestión de Tickets](./docs/itsm.md)
+2. [ITSM, ITIL y Gestión de Tickets](./docs/itsm.md)
+3. [Documentación](./docs/documentation.md)
 
 __Guias__:
 

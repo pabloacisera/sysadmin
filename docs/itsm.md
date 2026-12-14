@@ -15,7 +15,47 @@
 
 ---
 
-### 1. Clasificación de Tickets (Los 4 Pilares)
+### 1. Sistemas de tickets
+
+**Concepto:**
+
+> Un sistema de tickets es un software centralizado que recibe, organiza, asigna y da seguimiento a las solicitudes, consultas o fallas técnicas de los usuarios dentro de una organización o hacia sus clientes.
+
+Cuando alguien reporta un problema o pide algo, el sistema crea un registro digital único con un número de identificación. Ese registro actúa como el expediente único del caso desde que nace hasta que se resuelve.
+
+**¿Qué problema resuelve?**
+
+Sin un sistema de tickets, el soporte técnico suele gestionarse por canales informales (correos sueltos, mensajes de WhatsApp, llamadas o visitas al escritorio), lo que provoca:
+
+* **Pérdida de casos:** Solicitudes olvidadas en bandejas de entrada saturadas.
+* **Duplicación de esfuerzo:** Dos técnicos respondiendo el mismo problema sin saberlo.
+* **Falta de prioridad:** Atender lo más reciente en lugar de lo más urgente.
+* **Cero trazabilidad:** Imposibilidad de saber quién atendió el caso, qué se hizo o cuánto tiempo tomó.
+
+**Componentes de un ticket**
+
+Cada ticket funciona como una ficha técnica que contiene, como mínimo, 4 elementos clave:
+
+- **ID (identificador único):** Un código correlativo (INC-001, TCK-892) para referenciar el caso sin ambigüedades.
+- **Datos del solicitante y descripción del problema:** Quién reporta el caso, cuándo lo hizo, qué necesita o qué está fallando, junto con capturas o archivos adjuntos.
+- **Metadatos de gestión:**
+  - **Estado:** nuevo, en progreso, pendiente o cerrado.
+  - **Prioridad:** baja, media, alta o crítica.
+  - **Categoría:** redes, software, acceso, hardware.
+  - **Responsable:** técnico o equipo encargado.
+- **Historial de actividad:** Bitácora o hilo cronológico donde quedan guardados todos los mensajes y acciones.
+
+**¿Quiénes intervienen?**
+
+En el funcionamiento básico participan 3 roles:
+
+- **Usuario final:** Es quien crea el ticket.
+- **Agente / técnico:** Profesional que recibe el ticket, investiga, responde y ejecuta la solución.
+- **Administrador / supervisor:** Quien configura las reglas del sistema, define los tiempos máximos de respuesta y analiza las métricas (fallas recurrentes).
+
+---
+
+### 2. Clasificación de Tickets (Los 4 Pilares)
 
 En ITSM no se mezclan las emergencias con los pedidos rutinarios. Todo ticket debe clasificarse en una de estas cuatro categorías y conectarse con nuestra documentación operativa (`/ops`):
 
@@ -30,7 +70,7 @@ En ITSM no se mezclan las emergencias con los pedidos rutinarios. Todo ticket de
 
 ---
 
-### 2. Priorización: Matriz de Impacto vs. Urgencia
+### 3. Priorización: Matriz de Impacto vs. Urgencia
 
 Un SysAdmin no atiende tickets por orden de llegada (FIFO), sino evaluando dos variables:
 
@@ -47,7 +87,7 @@ Un SysAdmin no atiende tickets por orden de llegada (FIFO), sino evaluando dos v
 
 ---
 
-### 3. Niveles de Severidad y SLA (Acuerdos de Nivel de Servicio)
+### 4. Niveles de Severidad y SLA (Acuerdos de Nivel de Servicio)
 
 El **SLA (*Service Level Agreement*)** es el compromiso de tiempo máximo para atender y resolver un ticket según su prioridad. Se mide con dos relojes distintos:
 
@@ -63,7 +103,7 @@ El **SLA (*Service Level Agreement*)** es el compromiso de tiempo máximo para a
 
 ---
 
-### 4. Ciclo de Vida de un Ticket
+### 5. Ciclo de Vida de un Ticket
 
 Todo ticket sigue un flujo de estados estandarizado desde su apertura hasta su cierre:
 
@@ -81,10 +121,34 @@ Todo ticket sigue un flujo de estados estandarizado desde su apertura hasta su c
 5. **Resuelto (`Resolved`):** El servicio fue restaurado o el requerimiento entregado. Se detiene el reloj de resolución del SLA.
 6. **Cerrado (`Closed`):** Se confirma estabilidad, se documenta la solución en la **Bitácora de Turno** (o se abre un **Post-Mortem** si fue un `P1`/`P2`) y se archiva el ticket.
 
+#### 5.1 Ejemplo práctico de extremo a extremo
+
+* **Detección y Creación:** Un usuario reporta que no puede facturar porque el sistema ERP arroja un error de conexión. El sistema genera el ticket `INC-1042` con estado *Nuevo*.
+* **Triaje y Asignación de SLA:** El agente de Nivel 1 detecta que afecta a toda el área de ventas (Impacto Alto) y detiene la facturación (Urgencia Alta). Lo clasifica como Incidente – Prioridad P1 (SLA de resolución: 2 horas) y lo escala a Soporte Nivel 2 (Infraestructura).
+* **Diagnóstico y Pausa (si aplica):** Nivel 2 revisa el caso y pide al usuario una captura del código de error. El ticket pasa a *Pendiente de Usuario*. Al recibir la captura, vuelve a *En Progreso*.
+* **Resolución Temporal:** Nivel 2 reinicia el servicio de base de datos bloqueado. La facturación vuelve a funcionar en 45 minutos (cumpliendo el SLA). El ticket `INC-1042` pasa a *Resuelto* y, tras confirmar el usuario, a *Cerrado*.
+* **Gestión de Problema y Cambio (Post-Incidente):** Como es la tercera vez en el mes que ocurre el bloqueo, el equipo abre el ticket de problema `PRB-088` para investigar la causa raíz. Descubren que una consulta SQL satura el servidor. Para corregirla sin afectar a los usuarios, crean el ticket de cambio `CHG-215` y programan el despliegue del parche el sábado por la madrugada.
+
 ---
 
-### 5. Buenas Prácticas al Gestionar Tickets
+### 6. Buenas Prácticas al Gestionar Tickets
 
 * **Un ticket, un problema:** Nunca mezclar dos fallas distintas en el mismo ticket; dificulta medir tiempos y buscar soluciones históricas.
 * **Referencias cruzadas:** Siempre citar el ID del ticket (`#INC-402`, `#CHG-2026-19`) dentro de los commits de Git, las bitácoras de turno (`/ops/shift-logs`) y los Post-Mortem (`/ops/incidents`).
 * **Cierre con evidencia:** Nunca cerrar un ticket escribiendo solo *"Solucionado"*. Indicar qué comando, configuración o verificación confirmó que el servicio volvió a operar con normalidad.
+
+---
+
+### 7. Herramientas Open Source de referencia
+
+Para conectar los incidentes, runbooks y bitácoras con una trazabilidad real, se utilizan sistemas de gestión de tickets. Entre las principales opciones gratuitas o de código abierto (*self-hosted*) destacan:
+
+* **GLPI:** Muy completo para infraestructura IT; incluye gestión de tickets (ITIL), inventario de hardware/software y base de conocimiento.
+* **Zammad:** Interfaz moderna, rápido de desplegar (Docker/Linux), con integración de correo, webhooks y API REST.
+* **osTicket:** Clásico, ligero en PHP/MySQL, ideal para mesas de ayuda y soporte técnico básico.
+* **Redmine:** Enfocado en gestión de proyectos y seguimiento de incidencias (*issues*), muy flexible para equipos técnicos.
+* **GitHub Issues / GitLab Issues:** Alternativa gratuita en la nube ideal si toda la documentación `/docs` y `/ops` ya vive en un repositorio Git, permitiendo enlazar tickets directamente con commits y archivos Markdown.
+
+> **Siguiente lectura:** [Documentación](./documentation.md) — cómo registrar la evidencia operativa y de conocimiento que generan estos procesos en `/ops` y `/docs`, y cómo trazarla en un flujo *Docs-as-Code*.
+
+

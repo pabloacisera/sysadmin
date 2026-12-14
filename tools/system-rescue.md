@@ -2,7 +2,7 @@
 
 Es una distribución basada en linux que sirve para reparar sistemas operativos dañados. Corré directamente en la memoria ram, sin instalarse en disco y permite:
 
-1. rescatar archivos: si el sistema operativo no inicia podemos ingresar y recuperar archivos y configuracion antes de borrar y volver a instalar
+1. rescatar archivos: si el sistema operativo no inicia podemos ingresar y recuperar archivos y configuración antes de borrar y volver a instalar
 
 2. reparar el arranque: solucionar problemas con el gestor de arranque(grub o uefi)
 

@@ -353,14 +353,4 @@ Todo lo anterior refleja la práctica real de equipos SysAdmin, SRE e ITIL, aunq
 * **Variaciones de vocabulario:** muchas empresas llaman **Knowledge Base (KB / Wiki)** a lo que acá guardamos en `docs/guides/` y `tools/`, llaman **Playbook** al Runbook (o usan *Runbook* y *SOP* de forma similar), y **Shift Handoff** a la bitácora.
 * **Cómo se vincula en empresas vs. este repo:** en organizaciones con herramientas como Jira + Confluence, ServiceNow o GLPI, el propio software enlaza `INC` ↔ `PRB` ↔ `CHG` ↔ artículos de KB. Cuando se trabaja con documentación pura en Git + Markdown (**Docs-as-Code**, muy común en equipos DevOps/SRE y laboratorios), no existe ese motor detrás: por eso usamos los campos `Anterior`, `Siguiente` y `Relacionados` en `## Metadatos` para mantener exactamente la misma trazabilidad.
 
-#### Sistemas de Tickets Gratuitos / Open Source (Referencia)
-
-Para conectar los incidentes, runbooks y bitácoras con una trazabilidad real, se utilizan sistemas de gestión de tickets. Entre las principales opciones gratuitas o de código abierto (*self-hosted*) destacan:
-
-* **GLPI:** Muy completo para infraestructura IT; incluye gestión de tickets (ITIL), inventario de hardware/software y base de conocimiento.
-* **Zammad:** Interfaz moderna, rápido de desplegar (Docker/Linux), con integración de correo, webhooks y API REST.
-* **osTicket:** Clásico, ligero en PHP/MySQL, ideal para mesas de ayuda y soporte técnico básico.
-* **Redmine:** Enfocado en gestión de proyectos y seguimiento de incidencias (*issues*), muy flexible para equipos técnicos.
-* **GitHub Issues / GitLab Issues:** Alternativa gratuita en la nube ideal si toda la documentación `/docs` y `/ops` ya vive en un repositorio Git, permitiendo enlazar tickets directamente con commits y archivos Markdown.
-
-> **Próxima lección:** Antes de avanzar con el despliegue y automatización de la infraestructura, estudiaremos en detalle [**ITSM, ITIL y Gestión de Tickets**](./itsm.md): la clasificación de tickets (Incidentes, Requerimientos, Problemas y Cambios), su ciclo de vida, niveles de severidad/SLA y su flujo de trabajo práctico.
+> **Contexto previo:** Esta estructura documental se apoya en los conceptos de [ITSM, ITIL y Gestión de Tickets](./itsm.md) (clasificación de tickets, ciclo de vida, SLA y flujo de trabajo). Léelo primero si aún no lo viste.
