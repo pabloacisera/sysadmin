@@ -10,6 +10,7 @@ __Guias__:
 - [Auto-hospedaje de servicios web](./docs/guides/self-hosting-web-services.md)
 - [Resolver problemas de audio](./docs/guides/audio-troubleshooting.md)
 - [Despliegue de Bliss OS (Android-x86) en hardware legacy](./docs/guides/bliss-os-x86-deployment.md)
+- [Actualización del PATH del shell para OpenCode (Bash)](./docs/guides/update-shell.md)
 - [Ruta de estudio de redes (NetAcad)](./docs/network/guide.md)
 
 __Herramientas (tools)__:
