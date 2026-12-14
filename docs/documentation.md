@@ -299,7 +299,7 @@ No existe una lista cerrada de caminos: las piezas (`Ticket`, `Runbook`, `Post-M
 
 #### 3. Ejemplos reales ya presentes en este repositorio
 
-Los siguientes 4 casos no son "los únicos 4 flujos posibles", sino **ejemplos reales de cómo se aplicó este criterio dinámico** en las carpetas del repo:
+Los siguientes 5 casos no son "los únicos 5 flujos posibles", sino **ejemplos reales de cómo se aplicó este criterio dinámico** en las carpetas del repo:
 
 1. **Flujo Reactivo (Audio Realtek ALC887):**
    * *Desencadenante:* falla de audio tras arranque en frío (`#INC`).
@@ -318,6 +318,10 @@ Los siguientes 4 casos no son "los únicos 4 flujos posibles", sino **ejemplos r
 4. **Flujo Bifurcado por contexto (SystemRescue):**
    * *Desencadenante:* una misma herramienta (`tools/`) atiende dos realidades distintas según el tipo de ticket.
    * *Flujos independientes:* [SOP-001](../ops/sop/SOP-001-backup-pre-mantenimiento.md) (si es `#REQ` planificado) y [RB-003](../ops/runbooks/RB-003-rescate-datos-fallo-sistema.md) (si es `#INC` de emergencia). Ambos citan a [tools/system-rescue.md](../tools/system-rescue.md) en `Relacionados`.
+
+5. **Flujo Referencia técnica → Estandarización (Bliss OS / GRUB):**
+   * *Desencadenante:* convertir en procedimiento estándar el despliegue *Frugal Install* de Bliss OS documentado primero como guía de referencia.
+   * *Secuencia / origen:* [SOP-005](../ops/sop/SOP-005-despliegue-bliss-os-grub.md) estandariza el método descrito en [bliss-os-x86-deployment.md](./guides/bliss-os-x86-deployment.md); la guía genérica solo cita al SOP en `Relacionados` y no lleva `Siguiente`.
 
 ```mermaid
 flowchart LR

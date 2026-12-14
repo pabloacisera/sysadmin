@@ -9,6 +9,7 @@ __Guias__:
 - [Instalar programas locales y remotos](./docs/guides/software-installation.md)
 - [Auto-hospedaje de servicios web](./docs/guides/self-hosting-web-services.md)
 - [Resolver problemas de audio](./docs/guides/audio-troubleshooting.md)
+- [Despliegue de Bliss OS (Android-x86) en hardware legacy](./docs/guides/bliss-os-x86-deployment.md)
 - [Ruta de estudio de redes (NetAcad)](./docs/network/guide.md)
 
 __Herramientas (tools)__:
@@ -32,6 +33,7 @@ __Operaciones (ops)__:
   - [SOP-002: Despliegue de servicio Systemd a nivel de sistema (Root)](./ops/sop/SOP-002-despliegue-servicio-root.md)
   - [SOP-003: Creación de servicio Systemd a nivel de usuario (`systemd --user`)](./ops/sop/SOP-003-despliegue-servicio-user.md)
   - [SOP-004: Configuración y persistencia de cliente Input Leap en Windows](./ops/sop/SOP-004-cliente-input-leap-windows.md)
+  - [SOP-005: Despliegue de Bliss OS 14 en dual-boot mediante GRUB (sin pendrive)](./ops/sop/SOP-005-despliegue-bliss-os-grub.md)
 - Incidentes:
   - [INC-2026-12: Pérdida total de salida de audio (PulseAudio / ALSA)](./ops/incidents/inc-2026-12-audio-alc887.md)
 - Bitácoras de turno:
