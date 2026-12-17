@@ -149,6 +149,75 @@ Para conectar los incidentes, runbooks y bitácoras con una trazabilidad real, s
 * **Redmine:** Enfocado en gestión de proyectos y seguimiento de incidencias (*issues*), muy flexible para equipos técnicos.
 * **GitHub Issues / GitLab Issues:** Alternativa gratuita en la nube ideal si toda la documentación `/docs` y `/ops` ya vive en un repositorio Git, permitiendo enlazar tickets directamente con commits y archivos Markdown.
 
-> **Siguiente lectura:** [Documentación](./documentation.md) — cómo registrar la evidencia operativa y de conocimiento que generan estos procesos en `/ops` y `/docs`, y cómo trazarla en un flujo *Docs-as-Code*.
+### 8. Herramienta de Referencia ITSM: GLPI
 
+Para llevar a la práctica los conceptos de ITIL y conectar los tickets con nuestra documentación operativa (`/ops`), utilizaremos **GLPI (*Gestionnaire Libre de Parc Informatique*)** como plataforma de referencia.
 
+*(Nota: Existen otras alternativas gratuitas u open source como **Zammad**, **osTicket**, **Redmine** o **GitHub/GitLab Issues**, pero se elige GLPI por ser la herramienta libre que implementa de forma más fiel y completa el estándar ITIL en un solo entorno)*.
+
+#### ¿Qué es GLPI y por qué se usa para aprender?
+
+Es una plataforma web de código abierto (licencia GNU GPL) y autoalojable (*self-hosted*) diseñada para gestionar tanto la mesa de ayuda (**Service Desk**) como el inventario de infraestructura (**ITAM / CMDB**).
+
+Desde el punto de vista formativo, permite visualizar de manera concreta cómo se relacionan todos los conceptos de ITSM:
+* **Separación estricta de tipos de ticket:** Distingue nativamente entre *Incidencias* (`INC`) y *Requerimientos* (`REQ`), y cuenta con módulos independientes para *Problemas* (`PRB`) y *Cambios* (`CHG`).
+* **Trazabilidad con activos reales (CMDB):** Permite vincular cada ticket con el servidor, equipo, impresora o servicio afectado.
+* **Motor de SLAs y Reglas de Negocio:** Permite configurar calendarios laborales, tiempos máximos de respuesta/resolución y asignación automática según categoría o urgencia.
+
+---
+
+#### Mapeo entre ITIL, GLPI y nuestra Documentación
+
+| Concepto ITSM / ITIL | Módulo en GLPI | Función práctica en la herramienta | Vinculación con el Repo |
+| :--- | :--- | :--- | :--- |
+| **Incidente (`INC`)** | `Asistencia > Tickets` (Tipo: *Incidencia*) | Registro de fallas no planificadas, asignación a técnicos N1/N2 y control de SLA. | Ejecución de **Runbooks** (`/ops/runbooks`) y registro en **Bitácora** (`/ops/shift-logs`). |
+| **Requerimiento (`REQ`)** | `Asistencia > Tickets` (Tipo: *Requerimiento*) | Catálogo de solicitudes estándar mediante formularios predefinidos. | Ejecución de **SOPs** (`/ops/sops`). |
+| **Problema (`PRB`)** | `Asistencia > Problemas` | Agrupación de incidentes recurrentes para investigar y documentar su causa raíz. | Redacción de **Post-Mortem / RCA** (`/ops/incidents`). |
+| **Cambio (`CHG`)** | `Asistencia > Cambios` | Planificación de intervenciones, evaluación de riesgos, aprobaciones y plan de *rollback*. | Registro de **RFC / Cambios** (`/ops/changes`). |
+| **Inventario / CMDB** | `Activos` (Computadoras, Redes, Software) | Inventario manual o automático (vía *GLPI Agent*) de los elementos de configuración (CI). | Documentación de **Arquitectura** (`/docs/architecture`). |
+| **Base de Conocimiento** | `Herramientas > Base de conocimiento` | Repositorio interno de soluciones frecuentes para técnicos y preguntas frecuentes para usuarios. | **Guías de referencia** (`/docs/guides`). |
+
+---
+
+#### Arquitectura Técnica y Stack (Referencia)
+
+GLPI es una aplicación web monolítica clásica, ideal para desplegar en servidores Linux (Ubuntu/Debian) detrás de un proxy inverso (Nginx o Apache):
+
+* **Lenguaje:** PHP (mínimo **PHP 8.2** en rama GLPI 11; **PHP 8.3+** en rama GLPI 12) con extensiones estándar (`mysqli`, `curl`, `gd`, `intl`, `mbstring`, `xml`, `zip`).
+* **Base de datos:** MariaDB (10.6+ / 10.11+) o MySQL (8.0+).
+* **Automatización en segundo plano:** Tarea programada (`cron`) del sistema operativo que ejecuta periódicamente `php bin/console` para procesar el envío de correos, recolectar tickets por email y calcular vencimientos de SLA.
+* **Agente de inventario (opcional):** *GLPI Agent* instalado en equipos clientes o servidores para reportar hardware y software automáticamente vía HTTP/HTTPS hacia la CMDB.
+
+---
+
+#### Conceptos Clave de su Modelo Operativo
+
+Antes de administrar la plataforma, conviene dominar cinco piezas estructurales propias de GLPI:
+
+1. **Entidades (*Entities*):** Permiten dividir la organización de forma jerárquica (por ejemplo: *Empresa Matriz > Sede Central / Sucursal Norte*, o por clientes distintos), aislando tickets, activos y técnicos por área.
+2. **Perfiles (*Profiles*):** Definen qué puede ver y hacer cada usuario según su rol ITIL:
+   * *Self-Service (Post-Only):* Usuario final; solo crea tickets, consulta su estado y lee artículos públicos de la base de conocimiento.
+   * *Technician:* Agente de soporte; recibe tickets, documenta seguimientos, ejecuta tareas y resuelve casos.
+   * *Supervisor / Admin:* Configura reglas, SLAs, categorías, entidades y audita métricas.
+3. **Grupos (*Groups*):** Representan los equipos resolutores (ej. *Mesa de Ayuda N1*, *Infraestructura N2*, *Redes*) a los que se escalan los tickets.
+4. **Reglas de Negocio (*Business Rules*):** Motor condicional (`Si [criterio] -> Entonces [acción]`) que automatiza el triaje; por ejemplo, asignar automáticamente todo ticket de categoría *"Red / VPN"* al grupo *Infraestructura N2*.
+5. **Calendarios y Niveles de Servicio (SLA / OLA):** Permiten definir horarios hábiles (ej. Lunes a Viernes de 08:00 a 18:00) para que los relojes de *Tiempo de Respuesta* y *Tiempo de Resolución* no cuenten fuera de turno (y en GLPI 12 sumar OLAs internos por cada equipo interviniente).
+
+---
+
+#### Rutas Críticas en un Despliegue Linux Estándar
+
+Cuando GLPI se instala siguiendo buenas prácticas de seguridad en Linux (separando el código web de los archivos de configuración y datos), sus rutas de referencia son:
+
+* **Código fuente (DocumentRoot):** `/var/www/html/glpi/public` *(en versiones modernas de GLPI, el servidor web debe apuntar exclusivamente a `/public` por seguridad)*.
+* **Configuración de base de datos y claves:** `/etc/glpi/` (`config_db.php` y `glpicrypt.key`).
+* **Archivos adjuntos, sesiones y logs:** `/var/lib/glpi/` y `/var/log/glpi/` (`php-errors.log` y `sql-errors.log`).
+* **Tarea programada (Cron):** `/etc/cron.d/glpi` (ejecución cada 1 o 2 minutos bajo el usuario `www-data`).
+
+> **Referencia I:** El procedimiento completo para desplegar e inicializar la plataforma desde cero se detalla en la [guía de instalación](./guides/despliegue_de_glpi_con_docker_compose.md).
+
+> **Referencia II:** [Documentación](./documentation.md) — cómo registrar la evidencia operativa y de conocimiento que generan estos procesos en `/ops` y `/docs`, y cómo trazarla en un flujo *Docs-as-Code*.
+
+> **Caso práctico / trazabilidad:** El flujo real de resolución de un error de permisos en MariaDB durante la instalación (ticket → RCA → runbook → bitácora) se documenta en [flow/glpi-db-access-denied.md](../flow/glpi-db-access-denied.md).
+
+> **Siguiente lectura:** [Sobre GLPI](../tools/glpi.md)

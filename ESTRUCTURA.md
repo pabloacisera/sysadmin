@@ -14,6 +14,7 @@ sysadmin/
 │   ├── guides/            # guías prácticas, how-to y referencia
 │   ├── itsm.md            # ITSM, ITIL, tickets, SLA y procesos de soporte
 │   └── network/           # ruta de estudio de redes
+├── flow/                  # diagramas e índice de flujos de trazabilidad (un archivo por flujo)
 ├── ops/                   # documentación operativa real
 │   ├── incidents/         # reportes post-mortem de incidentes
 │   ├── runbooks/          # procedimientos paso a paso
@@ -21,6 +22,8 @@ sysadmin/
 │   ├── sop/               # procedimientos operativos estándar (SOP)
 │   └── tickets/           # tickets operativos registrados
 ├── resources/             # imágenes ISO, instaladores y checksums de soporte
+├── statics/               # imágenes/activos estáticos usados por la documentación
+│   └── img/
 ├── tools/                 # documentación y referencia de herramientas SysAdmin
 ├── workshop/              # ejercicios que combinan varios temas
 └── *.pdf                  # programa y material de apoyo
@@ -35,7 +38,9 @@ sysadmin/
 | Documentación de herramienta SysAdmin | `tools/` | `tools/github-cli.md` |
 | Archivo de configuración real | junto a la guía o herramienta que lo explica | `docs/guides/self-hosting-web-services/` o `tools/<herramienta>/` |
 | Runbook, SOP, incidente o bitácora real | `ops/<tipo>/` | `ops/runbooks/RB-001-x11-screen-capture.md` |
+| Flujo de trazabilidad (diagrama + recorrido dinámico de un caso) | `flow/` | `flow/glpi-db-access-denied.md` |
 | Imágenes ISO, instaladores y checksums | `resources/` | `resources/systemrescue-13.03-amd64.iso` |
+| Capturas/imágenes usadas por guías o docs | `statics/img/` | `statics/img/inicio_glpi.png` |
 | Taller o ejercicio integrador | `workshop/` | `workshop/taller_redes_lan_caddy_tailscale-v2.md` |
 | Teoría de ITSM, ITIL, tickets o SLA | `docs/` (o `docs/itsm/` si crece a múltiples archivos) | `docs/itsm.md` |
 
@@ -89,6 +94,7 @@ Por eso:
 8. **Datos sensibles.** Si el repo es público, `ops/` y las configs no deben tener IPs reales, tokens, contraseñas ni hostnames internos.
 9. **ID único igual al prefijo de archivo.** Si el archivo es `RB-002-...` o `SOP-003-...`, su título e ID internos deben coincidir exactamente (`# RB-002:`, `# SOP-003:`). Al renombrar, actualizar todas sus referencias y usar `git mv`.
 10. **Flujo y metadatos explícitos (`Anterior` / `Siguiente` vs. `Relacionados`).** Cuando dos o más documentos concretos tratan un mismo tema o caso, primero se define el flujo correcto (cuál va primero y cuál después) y luego se registran `Anterior` y `Siguiente` dentro de `## Metadatos` **al inicio** de cada documento de la cadena. Las guías genéricas (`docs/guides/`) y herramientas (`tools/`) se citan en `Relacionados` desde el documento concreto, sin poner `Siguiente` desde lo genérico hacia casos particulares (ver `docs/documentation.md`, Parte III).
+11. **Flujos en `flow/`.** Cuando exista una cadena de resolución/despliegue con trazabilidad, crear o actualizar un archivo en `flow/` con el diagrama y el flujo dinámico (paso → evidencia). `flow/` indexa y conecta artefactos existentes; no reemplaza el contenido técnico de `ops/`/`docs/`.
 
 ## Cómo agregar contenido nuevo
 
