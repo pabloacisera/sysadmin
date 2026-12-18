@@ -186,7 +186,7 @@ Windows bloquea por defecto abrir dos conexiones simultáneas a un mismo servido
 vamos a abrir con un editor de texto y verificar que la resolución de nombres de tailscale haya sido escrito en el registro. Ejecutar `notepad C:\Windows\System32\drivers\etc\hosts`. Si esta correctamente escrito podemos usar el nombre del server y su ip para cada disco virtual.
 
 ```powershell
-net use Z: "\\dns-tailscale\ruta\directorio" /user:<name>
+net use Z: "\\dns-tailscale\<nombre-bloque-grupo>" /user:<name>
 
-net use Y: "\\ip-tailscale\ruta\directorio" /user:<name>
+net use Y: "\\ip-tailscale\<nombre-bloque-samba>" /user:<name>
 ```
