@@ -1,4 +1,10 @@
-# Guía de Red, Puertos y DNS en Nextcloud (Snap)
+# Guía: Red, puertos y DNS en Nextcloud (Snap)
+
+## Metadatos
+* **Categoría:** `docs/guides/` · Servicios web / Nextcloud
+* **Relacionados:** [Herramienta: Snap](../../tools/snap.md) · [Herramienta: Tailscale](../../tools/tailscale.md) · [Guía: Instalación y ejecución de Tailscale](./guia-tailscale.md)
+
+---
 
 Cuando Nextcloud se instala vía Snap, incluye su propio servidor web Apache encapsulado. Su configuración de red se administra combinando `snap set` y la herramienta interna `nextcloud.occ`.
 

@@ -1,6 +1,15 @@
-# Guía Rápida de Administración de Snap
+# Snap
 
-Snap es un sistema de paquetes que encapsula aplicaciones junto con todas sus dependencias y servicios internos en entornos aislados.
+**Snap** es un sistema de paquetes que encapsula aplicaciones junto con todas sus dependencias y servicios internos en entornos aislados.
+
+## ¿Para qué sirve?
+
+- Instalar y actualizar software de forma autocontenida, con menor dependencia de las librerías del sistema.
+- Gestionar servicios empaquetados por la propia aplicación (por ejemplo, servidores web o bases de datos incluidos en el snap).
+
+**Siguiente lectura:** [Guía: Red, puertos y DNS en Nextcloud (Snap)](../docs/guides/guia-nextcloud.md)
+
+## Guía rápida de administración
 
 ## 1. Consultar e instalar paquetes
 
