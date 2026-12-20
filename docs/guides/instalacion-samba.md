@@ -176,17 +176,28 @@ Verificamos la sintaxis de configuración y reiniciamos el servicio para aplicar
 testparm
 sudo systemctl restart smbd
 ```
-### Testeo desde windows
+## Conexión desde Windows (mapeo de unidades)
 
-Windows por seguridad no permite vincular dos dispositivos de red desde el mismo servidor, asi que vamos a modificar el host para poder engañar al sistema
+> **Limitación de Windows (error 1219):** Windows puede bloquear dos conexiones simultáneas al mismo servidor usando credenciales distintas. Para montar unidades con usuarios diferentes en la misma sesión, usá la IP del servidor para una y el nombre DNS/hostname (ej. MagicDNS de Tailscale) para la otra.
+>
+> Para verificar/forzar la resolución de nombres, editar como Administrador: `notepad C:\Windows\System32\drivers\etc\hosts`.
 
-*Un detalle técnico importante en Windows antes de empezar:*
-Windows bloquea por defecto abrir dos conexiones simultáneas a un mismo servidor usando dos usuarios distintos (error 1219). Para poder montar el Disco Y como jose y el Disco Z como mario al mismo tiempo en tu notebook de prueba, usá la IP del servidor para uno y el nombre del equipo (hostname) para el otro (o agregá una segunda entrada en tu archivo hosts de Windows).
-
-vamos a abrir con un editor de texto y verificar que la resolución de nombres de tailscale haya sido escrito en el registro. Ejecutar `notepad C:\Windows\System32\drivers\etc\hosts`. Si esta correctamente escrito podemos usar el nombre del server y su ip para cada disco virtual.
+### Mapeo rápido (prueba)
 
 ```powershell
-net use Z: "\\dns-tailscale\<nombre-bloque-grupo>" /user:<name>
-
-net use Y: "\\ip-tailscale\<nombre-bloque-samba>" /user:<name>
+net use Z: "\\<dns-tailscale-o-hostname>\<nombre-recurso>" /user:<usuario_samba>
+net use Y: "\\<ip-tailscale-o-servidor>\<nombre-recurso>" /user:<usuario_samba>
 ```
+
+### Mapeo persistente (recomendado)
+
+Para que las unidades reconecten tras reinicio y evitar fallos por credenciales no guardadas, usar el procedimiento estándar:
+
+- [SOP-006: Mapeo persistente de unidades SMB en Windows (Samba sobre Tailscale)](../../ops/sop/SOP-006-mapeo-persistente-unidades-smb-windows.md)
+
+### Solución de problemas: unidades caídas o "fantasma"
+
+Si al caer el servidor (o tras reiniciar el cliente) una unidad queda desconectada y no se puede eliminar con `net use ... /delete` (sigue visible en el Explorador / "no existe"), aplicar:
+
+- [RB-006: Limpieza de unidades SMB fantasma en Windows](../../ops/runbooks/RB-006-limpieza-unidades-smb-fantasma-windows.md)
+- Caso real documentado: [INC-2026-20](../../ops/incidents/inc-2026-20-samba-unidades-fantasma-windows.md) / [INC-014](../../ops/tickets/pendients/INC-014.md)

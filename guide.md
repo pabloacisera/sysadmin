@@ -24,6 +24,7 @@ __Flujos de trazabilidad (flow)__:
 - [GLPI — Access denied en base de datos durante instalación](./flow/glpi-db-access-denied.md)
 - [Audio Realtek ALC887 — sin salida tras arranque en frío](./flow/audio-alc887-pulseaudio.md)
 - [Input Leap — despliegue server Linux + cliente Windows](./flow/input-leap-deployment.md)
+- [Samba SMB — unidades fantasma en Windows tras reinicio sin credenciales persistentes](./flow/samba-smb-windows-ghost-drives.md)
 
 __Herramientas (tools)__:
 
@@ -46,22 +47,27 @@ __Operaciones (ops)__:
   - [RB-003: Extracción de emergencia de datos en equipo sin arranque o disco degradado](./ops/runbooks/RB-003-rescate-datos-fallo-sistema.md)
   - [RB-004: Instalación manual de Input Leap en Debian 12 desde Tarball](./ops/runbooks/RB-004-instalacion-input-leap-tarball.md)
   - [RB-005: Resolución de error Access Denied en base de datos durante instalación de GLPI](./ops/runbooks/RB-005-error-permisos-bd-glpi.md)
+  - [RB-006: Limpieza de unidades SMB fantasma en Windows (no se desconectan tras caída del servidor)](./ops/runbooks/RB-006-limpieza-unidades-smb-fantasma-windows.md)
 - SOPs:
   - [SOP-001: Respaldo de datos previo a formateo o mantenimiento planificado](./ops/sop/SOP-001-backup-pre-mantenimiento.md)
   - [SOP-002: Despliegue de servicio Systemd a nivel de sistema (Root)](./ops/sop/SOP-002-despliegue-servicio-root.md)
   - [SOP-003: Creación de servicio Systemd a nivel de usuario (`systemd --user`)](./ops/sop/SOP-003-despliegue-servicio-user.md)
   - [SOP-004: Configuración y persistencia de cliente Input Leap en Windows](./ops/sop/SOP-004-cliente-input-leap-windows.md)
   - [SOP-005: Despliegue de Bliss OS 14 en dual-boot mediante GRUB (sin pendrive)](./ops/sop/SOP-005-despliegue-bliss-os-grub.md)
+  - [SOP-006: Mapeo persistente de unidades SMB en Windows (Samba sobre Tailscale)](./ops/sop/SOP-006-mapeo-persistente-unidades-smb-windows.md)
 - Incidentes:
   - [INC-2026-12: Pérdida total de salida de audio (PulseAudio / ALSA)](./ops/incidents/inc-2026-12-audio-alc887.md)
   - [INC-2026-15: Bloqueo de instalación de GLPI por Access Denied en MariaDB](./ops/incidents/inc-2026-15-glpi-db-access-denied.md)
+  - [INC-2026-20: Unidades SMB "fantasma" en Windows tras caída/reinicio sin credenciales persistentes](./ops/incidents/inc-2026-20-samba-unidades-fantasma-windows.md)
 - Bitácoras de turno:
   - [2026-12-12 — Turno Tarde](./ops/shift-logs/2026-12-12.md)
   - [2026-12-13 — Turno Mañana / Tarde](./ops/shift-logs/2026-12-13.md)
   - [2026-12-15 — Turno Mañana](./ops/shift-logs/2026-12-15.md)
+  - [2026-12-20 — Turno Mañana / Noche](./ops/shift-logs/2026-12-20.md)
 - Tickets:
   - [INC-012: Sin salida de audio analógica tras arranque en frío](./ops/tickets/pendients/INC-012.md)
   - [INC-013: Error Access Denied al inicializar base de datos en instalador web de GLPI](./ops/tickets/pendients/INC-013.md)
+  - [INC-014: Unidades SMB persistentes no reconectan y quedan fantasma tras reinicio del cliente Windows](./ops/tickets/pendients/INC-014.md)
 
 __Talleres__:
 
