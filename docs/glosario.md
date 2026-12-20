@@ -1,0 +1,67 @@
+# Glosario (canónico)
+
+Glosario de referencia del curso (fuente única). Definiciones cortas, en lenguaje simple, para que un alumno pueda seguir el material en el orden de `guide.md`.
+
+- Antes de commitear archivos nuevos o modificados, revisar si aparece un término nuevo o ambiguo y actualizar este glosario si hace falta.
+- En los documentos, al primer uso difícil: aclaración breve + enlace a este glosario (sin copiar definiciones largas).
+
+## Términos
+
+| Término | Definición simple | Ejemplo / nota | Ver también |
+|---|---|---|---|
+| SysAdmin (Administrador de sistemas) | Persona que instala, configura y mantiene sistemas, servidores y servicios para que funcionen bien. | Administra usuarios, redes, backups y servicios. | servicio, runbook |
+| SO (Sistema Operativo) | Software base que controla el hardware y permite usar programas. | Linux, Windows. | kernel, driver |
+| Kernel | Núcleo del sistema operativo; habla directamente con el hardware. | Linux kernel. | SO, driver |
+| Driver (controlador) | Programa que permite al SO usar un dispositivo de hardware. | Driver de audio o de red. | kernel, dispositivo |
+| Hardware | Partes físicas de la computadora. | CPU, RAM, disco, placa de red. | SO |
+| Shell | Programa donde escribís comandos para operar el sistema. | Bash, PowerShell. | terminal, CLI |
+| Terminal | Ventana/programa que te da acceso a una shell. | Consola en Linux. | shell |
+| CLI | Interfaz por texto basada en comandos. | `ls`, `ip a`, `amixer`. | terminal |
+| Permisos | Reglas que indican quién puede leer, escribir o ejecutar algo. | `rwx` en Linux. | root, sudo |
+| Root | Usuario administrador con permisos totales en Linux. | `sudo` ejecuta como root. | permisos, sudo |
+| `sudo` | Comando para ejecutar una acción con permisos de administrador. | `sudo apt install ...` | root |
+| Servicio (daemon/demonio) | Programa que corre en segundo plano para dar una función. | `sshd`, `pulseaudio.service`. | systemd |
+| systemd | Sistema que arranca y administra servicios en muchas distros Linux. | `systemctl status ...` | servicio, journalctl |
+| `systemctl` | Comando para controlar servicios de systemd. | `systemctl --user restart pulseaudio.service`. | systemd |
+| `journalctl` | Comando para ver registros (logs) de systemd. | Diagnóstico de fallas de un servicio. | log, systemd |
+| Log (registro) | Texto donde un sistema o programa anota eventos y errores. | `/var/log/...` o journal. | incidente, diagnóstico |
+| Proceso | Programa en ejecución. | Un navegador o un servicio activo. | servicio |
+| Dispositivo | Componente de hardware visto por el sistema. | Tarjeta de sonido, disco, USB. | driver |
+| Tarjeta (card, audio) | Dispositivo de sonido detectado por el sistema. | `card 0`, `card 1`. | ALSA, sink |
+| ALSA | Capa de audio de Linux que maneja el hardware de sonido a bajo nivel. | `amixer`, `alsactl`. | PulseAudio, card |
+| PulseAudio | Servidor de sonido que mezcla y enruta audio entre apps y el hardware. | Usa ALSA por debajo. | sink, perfil (audio) |
+| Sink (salida de audio) | Salida por donde PulseAudio envía el sonido. | `alsa_output...analog-stereo`. | PulseAudio, perfil (audio) |
+| Perfil (audio) | Modo activo de una tarjeta (qué entradas/salidas usa). | Perfil `off` = no crea sinks. | card, sink |
+| Puerto (audio) | Conector/salida específica de una tarjeta de audio. | `analog-output-lineout`. | sink |
+| `amixer` | Comando de ALSA para ver/cambiar volumen y mute de canales. | `amixer -c 0 sset Master 100% unmute`. | ALSA, card |
+| `alsactl` | Comando para guardar/restaurar el estado de ALSA. | `sudo alsactl store`. | ALSA |
+| `pactl` | Comando para controlar PulseAudio (sinks, tarjetas, perfiles). | `pactl list sinks short`. | PulseAudio |
+| Mute (silenciado) | Estado en que un canal/salida está apagado aunque haya volumen. | `unmute` = quitar silencio. | amixer |
+| IP | Dirección numérica que identifica un equipo en una red. | `192.168.1.10`, `100.x.y.z` (Tailscale). | DNS, red |
+| DNS | Sistema que traduce nombres a direcciones IP. | `ejemplo.local` → IP. | IP |
+| Puerto (red) | Número que identifica un servicio dentro de un equipo. | 22 SSH, 80 HTTP, 443 HTTPS. | TCP/UDP, firewall |
+| TCP/UDP | Protocolos de transporte de red; TCP confirma entrega, UDP es más liviano. | HTTP usa TCP. | puerto (red) |
+| HTTP/HTTPS | Protocolo web; HTTPS es la versión cifrada. | Códigos 200/404/500. | puerto (red) |
+| SSH | Acceso remoto seguro por consola a otro equipo. | `ssh usuario@host`. | clave SSH, puerto (red) |
+| Clave SSH | Par de claves para autenticarse sin contraseña (más seguro). | `ed25519`. | SSH |
+| Firewall | Filtro que permite o bloquea tráfico de red según reglas. | `ufw`, firewall de Windows. | puerto (red) |
+| NAT | Traducción de direcciones de red; suele ocultar IPs privadas detrás de una pública. | Router doméstico. | Tailscale |
+| Tailscale | Red privada (VPN overlay) que conecta equipos de forma simple y segura. | Acceso por IP `100.x` / MagicDNS. | NAT, SSH |
+| Backup (respaldo) | Copia de datos para poder recuperarlos ante fallos o borrados. | Regla 3-2-1. | restore |
+| Restore (restauración) | Recuperar datos desde un backup. | Probar el restore valida el backup. | backup |
+| Runbook | Procedimiento paso a paso para resolver una falla o tarea operativa conocida. | `RB-002` audio. | SOP, incidente |
+| SOP | Procedimiento estándar planificado (rutina), con criterios de cierre. | Backup previo a mantenimiento. | runbook |
+| Incidente (INC) | Interrupción o degradación no planificada de un servicio. | Sin audio tras reinicio. | ticket, SLA |
+| Ticket | Registro de un pedido o problema para darle seguimiento. | `INC-012`. | incidente, SLA |
+| SLA | Acuerdo/objetivo de tiempos de respuesta y resolución. | Responder P1 en 15 min. | ticket, incidente |
+| Post-mortem / RCA | Análisis después del incidente para entender la causa raíz y prevenir repetición. | Documento en `ops/incidents/`. | incidente, runbook |
+| ITSM | Forma de organizar y gestionar servicios de TI (procesos, tickets, cambios). | ITIL/GLPI. | ticket, SLA |
+| GLPI | Herramienta web open source para tickets e inventario IT. | Mesa de ayuda + CMDB. | ITSM, ticket |
+| Docker | Plataforma para ejecutar aplicaciones en contenedores aislados. | Docker Engine + Compose. | contenedor, imagen |
+| Contenedor | Entorno aislado que empaqueta una app y sus dependencias. | Más liviano que una VM. | Docker, VM |
+| Imagen (contenedor) | Plantilla de solo lectura desde la que se crea un contenedor. | `mariadb:10.11`. | Docker |
+| Máquina virtual (VM) | Computadora simulada por software con su propio SO. | Más pesada que contenedor. | contenedor |
+| SMB/CIFS | Protocolo para compartir archivos/carpetas en red (Windows/Samba). | Unidad de red mapeada. | Samba |
+| Samba | Servicio Linux que comparte archivos/impresoras usando SMB/CIFS. | Share para Windows. | SMB/CIFS |
+| Zabbix | Herramienta de monitoreo para métricas y alertas de infraestructura. | Alerta por CPU/disco/servicio caído. | monitoreo |
+| Ansible | Herramienta para automatizar configuración de servidores por SSH. | Playbooks YAML idempotentes. | automatización, SSH |
