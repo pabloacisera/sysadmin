@@ -14,6 +14,7 @@ __Guias__:
 - [Instalación y ejecución de QEMU/KVM](./docs/guides/config-exec-qemu.md)
 - [Instalación y configuración de Samba](./docs/guides/instalacion-samba.md)
 - [Guía de instalación y ejecución de Tailscale](./docs/guides/guia-tailscale.md)
+- [Guía completa de ssh-keygen](./docs/guides/guia-ssh-keygen.md)
 - [Despliegue de Bliss OS (Android-x86) en hardware legacy](./docs/guides/bliss-os-x86-deployment.md)
 - [Actualización del PATH del shell para OpenCode (Bash)](./docs/guides/update-shell.md)
 - [Ruta de estudio de redes (NetAcad)](./docs/network/guide.md)
