@@ -57,6 +57,61 @@ net use Y: "\\100.x.y.z\<recurso_area>" /persistent:yes
 net use Z: "\\<host-magicdns>\<recurso_admin>" /persistent:yes
 ```
 
+En linux el procedimiento tiene algunas diferencias:
+
+```bash
+## Conexión desde Linux (montaje de unidad de red)
+
+Linux permite montar los recursos compartidos de Samba como unidades de red, integrándolos al sistema de archivos y permitiendo acceder a ellos desde el explorador de archivos (Thunar).
+
+### 1. Instalar el cliente CIFS
+
+En el equipo Linux cliente:
+
+    sudo apt update
+    sudo apt install cifs-utils -y
+
+### 2. Crear el punto de montaje
+
+Creamos el directorio donde aparecerá la unidad de red:
+
+    sudo mkdir -p /mnt/shared
+
+### 3. Montar el recurso compartido
+
+Ejecutamos el siguiente comando:
+
+    sudo mount -t cifs //debian-pc/Shared /mnt/shared \
+    -o username=pablo-srv,uid=1000,gid=1000,x-gvfs-show
+
+El sistema solicitará la contraseña del usuario Samba.
+
+**Parámetros:**
+
+- `//debian-pc/Shared`: nombre del servidor y recurso compartido publicado por Samba.
+- `/mnt/shared`: directorio local donde se montará la unidad.
+- `username`: usuario registrado en Samba.
+- `uid=1000,gid=1000`: asigna la propiedad visible de los archivos al usuario y grupo locales con esos identificadores.
+- `x-gvfs-show`: solicita mostrar el volumen en el explorador de archivos compatible con GVFS.
+
+### 4. Acceder a la unidad
+
+Una vez montada, la carpeta compartida estará disponible desde Thunar y también desde la terminal:
+
+    cd /mnt/shared
+    ls -la
+
+Los archivos creados o modificados se almacenan realmente en el servidor.
+
+### 5. Desmontar la unidad
+
+Cuando terminemos de trabajar:
+
+    sudo umount /mnt/shared
+
+**Importante:** el montaje realizado mediante este procedimiento es temporal. Si se reinicia el equipo cliente, será necesario volver a ejecutar el comando de montaje.
+```
+
 ### 3. (Opcional) Validar conectividad previa
 Si hay dudas de red/nombre antes de mapear:
 ```powershell
