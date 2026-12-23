@@ -7,7 +7,7 @@
 
 ## Antes de crear o modificar
 - Leer `ESTRUCTURA.md` y `guide.md`; revisar si ya existe contenido equivalente antes de crear uno nuevo.
-- No borrar información: mover, corregir o redistribuir conservando el contenido.
+- **PROHIBIDO borrar (invocable):** nunca borrar archivos, carpetas, contenido, líneas ni entradas (ni con `rm`, `git rm`, `git restore`, `git clean`, `git reset --hard`, ni de ninguna otra forma) a menos que el usuario lo pida de forma **expresa y explícita** para ese caso concreto. Si parece necesario borrar algo, detenerse, informar qué y por qué, y esperar autorización. Por defecto: mover, corregir o redistribuir conservando el contenido; nunca eliminar.
 - No crear carpetas vacías. No tocar archivos no relacionados con la tarea.
 - No incluir datos sensibles (IPs reales, tokens, contraseñas, hostnames internos).
 
