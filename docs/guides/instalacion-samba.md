@@ -176,6 +176,43 @@ Verificamos la sintaxis de configuración y reiniciamos el servicio para aplicar
 testparm
 sudo systemctl restart smbd
 ```
+
+## Recurso compartido simple (`/srv/shared`)
+
+Para un share único (por ejemplo, una carpeta común en la red virtual), crear el directorio, definir permisos y publicarlo en Samba.
+
+```bash
+# Crear carpeta compartida
+sudo mkdir -p /srv/shared
+
+# Permisos simples: acceso total para el grupo propietario (ajustar según necesidad)
+sudo groupadd shared 2>/dev/null || true
+sudo chown -R root:shared /srv/shared
+sudo chmod 2775 /srv/shared
+
+# Crear usuario Samba (sin shell) y agregarlo al grupo
+sudo useradd -M -s /sbin/nologin -G shared pablo-srv 2>/dev/null || true
+sudo smbpasswd -a pablo-srv
+```
+
+Agregar el recurso en `/etc/samba/smb.conf`:
+
+```ini
+[Shared]
+   path = /srv/shared
+   valid users = @shared
+   read only = no
+   force group = shared
+   create mask = 0664
+   directory mask = 2775
+```
+
+Validar y aplicar:
+
+```bash
+testparm
+sudo systemctl restart smbd
+```
 ## Conexión desde Windows (mapeo de unidades)
 
 > **Limitación de Windows (error 1219):** Windows puede bloquear dos conexiones simultáneas al mismo servidor usando credenciales distintas. Para montar unidades con usuarios diferentes en la misma sesión, usá la IP del servidor para una y el nombre DNS/hostname (ej. MagicDNS de Tailscale) para la otra.
@@ -194,6 +231,21 @@ net use Y: "\\<ip-tailscale-o-servidor>\<nombre-recurso>" /user:<usuario_samba>
 Para que las unidades reconecten tras reinicio y evitar fallos por credenciales no guardadas, usar el procedimiento estándar:
 
 - [SOP-006: Mapeo persistente de unidades SMB en Windows (Samba sobre Tailscale)](../../ops/sop/SOP-006-mapeo-persistente-unidades-smb-windows.md)
+
+## Conexión desde Linux (montaje de unidad de red)
+
+Linux monta recursos SMB/CIFS (el protocolo de compartición de archivos de Samba) en un punto de montaje local. Para que la unidad sea persistente y visible en el explorador (Thunar/GVFS), usar el procedimiento estándar:
+
+- [SOP-008: Mapeo persistente de unidades SMB en Linux (Samba sobre Tailscale)](../../ops/sop/SOP-008-mapeo-persistente-unidades-smb-linux.md)
+
+Montaje temporal (solo sesión actual, para prueba rápida):
+
+```bash
+sudo apt install cifs-utils -y
+sudo mkdir -p /media/samba-shared
+sudo mount -t cifs //<servidor>/<recurso> /media/samba-shared -o username=<usuario_samba>,uid=1000,gid=1000,x-gvfs-show
+# desmontar: sudo umount /media/samba-shared
+```
 
 ### Solución de problemas: unidades caídas o "fantasma"
 
