@@ -61,8 +61,11 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | Contenedor | Entorno aislado que empaqueta una app y sus dependencias. | Más liviano que una VM. | Docker, VM |
 | Imagen (contenedor) | Plantilla de solo lectura desde la que se crea un contenedor. | `mariadb:10.11`. | Docker |
 | Máquina virtual (VM) | Computadora simulada por software con su propio SO. | Más pesada que contenedor. | contenedor |
-| SMB/CIFS | Protocolo para compartir archivos/carpetas en red (Windows/Samba). | Unidad de red mapeada. | Samba |
+| SMB/CIFS | Protocolo para compartir archivos/carpetas en red (Windows/Samba). | Unidad de red mapeada. | Samba, punto de montaje |
 | Samba | Servicio Linux que comparte archivos/impresoras usando SMB/CIFS. | Share para Windows. | SMB/CIFS |
+| Punto de montaje | Carpeta local donde se "conecta" un disco o recurso remoto para poder usarlo. | `/media/samba-shared`. | fstab, SMB/CIFS |
+| fstab | Archivo de Linux (`/etc/fstab`) que define qué discos/recursos se montan y cómo. | Montaje persistente de un share SMB. | punto de montaje, automount |
+| Automount | Montaje automático que se realiza al acceder al punto de montaje (no necesariamente al arrancar). | `x-systemd.automount` en fstab. | fstab, punto de montaje |
 | Input Leap | Software KVM (teclado/video/mouse) por red para controlar varios equipos con un solo teclado y mouse; fork de Barrier. | Servidor (`input-leaps`) comparte; cliente (`input-leapc`) se conecta. | KVM (software), systemd |
 | KVM (software) | Aquí: compartir teclado y mouse entre equipos por red (no es virtualización KVM del kernel). | Input Leap/Barrier. | Input Leap |
 | Zabbix | Herramienta de monitoreo para métricas y alertas de infraestructura. | Alerta por CPU/disco/servicio caído. | monitoreo |

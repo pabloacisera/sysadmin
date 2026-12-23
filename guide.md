@@ -58,6 +58,7 @@ __Operaciones (ops)__:
   - [SOP-007: Configuración y persistencia de cliente Input Leap en Linux (systemd --user)](./ops/sop/SOP-007-cliente-input-leap-linux.md)
   - [SOP-005: Despliegue de Bliss OS 14 en dual-boot mediante GRUB (sin pendrive)](./ops/sop/SOP-005-despliegue-bliss-os-grub.md)
   - [SOP-006: Mapeo persistente de unidades SMB en Windows (Samba sobre Tailscale)](./ops/sop/SOP-006-mapeo-persistente-unidades-smb-windows.md)
+  - [SOP-008: Mapeo persistente de unidades SMB en Linux (Samba sobre Tailscale)](./ops/sop/SOP-008-mapeo-persistente-unidades-smb-linux.md)
 - Incidentes:
   - [INC-2026-12: Pérdida total de salida de audio (PulseAudio / ALSA)](./ops/incidents/inc-2026-12-audio-alc887.md)
   - [INC-2026-15: Bloqueo de instalación de GLPI por Access Denied en MariaDB](./ops/incidents/inc-2026-15-glpi-db-access-denied.md)
