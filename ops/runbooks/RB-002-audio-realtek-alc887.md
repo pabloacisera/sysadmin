@@ -94,3 +94,33 @@ Si se requiere volver a la configuración por defecto de PulseAudio:
    rm -f ~/.config/pulse/default.pa ~/.config/pulse/*.tdb
    systemctl --user restart pulseaudio.service
    ```
+
+---
+
+## 5. Problemas conocidos / variantes
+
+### Variante B — Sin sinks en PulseAudio y número de tarjeta distinto (ej. card 0)
+* **Síntomas observados:** `pulseaudio.service` activo y la placa PCI detectada (ej. `alsa_card.pci-0000_00_1b.0`), pero `pactl list sinks` no devuelve ninguna salida. Al ejecutar `amixer` con índice hardcodeado falla: `amixer -c 1 ...` → `Invalid card number '1'` (la única tarjeta real es la `0`).
+* **Ruido secundario (no causal):** en logs puede aparecer `GetManagedObjects() failed: org.freedesktop.DBus.Error.TimedOut` (servicio Bluetooth/BlueZ). No explica por sí solo la falta de salida PCI.
+* **Diagnóstico:**
+  ```bash
+  pactl list cards short
+  cat /proc/asound/cards
+  pactl list sinks short
+  pactl list cards | grep -E "Name:|Active Profile:|output:"
+  ```
+  - Confirmar el índice real de la tarjeta (en este caso `0`, no `1`).
+  - Si `pactl list sinks` está vacío, revisar si la tarjeta tiene `Active Profile: off` (sin perfil de salida no se crea sink).
+* **Resolución confirmada (este caso):** desmutear canales ALSA usando la tarjeta correcta y persistir estado.
+  ```bash
+  amixer -c 0 sset Master 100% unmute
+  amixer -c 0 sset PCM 100% unmute
+  sudo alsactl store
+  ```
+* **Si además no existe sink por perfil desactivado:** activar un perfil de salida de la tarjeta real (ajustar nombre de card/perfil según `pactl list cards`).
+  ```bash
+  pactl set-card-profile <alsa_card.pci-XXXX> output:analog-stereo
+  pactl list sinks short
+  paplay /usr/share/sounds/alsa/Front_Center.wav
+  ```
+* **Nota:** en el runbook original los comandos usan `-c 1` y nombres de sink/puerto del caso Realtek ALC887-VD (`pci-0000_00_14.2`); son **ejemplos de ese equipo**. Siempre reemplazar por la tarjeta/sink/puerto reales del host afectado.
