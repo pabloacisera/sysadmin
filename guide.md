@@ -25,7 +25,7 @@ __Flujos de trazabilidad (flow)__:
 - [Índice de flujos operativos](./flow/README.md)
 - [GLPI — Access denied en base de datos durante instalación](./flow/glpi-db-access-denied.md)
 - [Audio Realtek ALC887 — sin salida tras arranque en frío](./flow/audio-alc887-pulseaudio.md)
-- [Input Leap — despliegue server Linux + cliente Windows](./flow/input-leap-deployment.md)
+- [Input Leap — despliegue server Linux + cliente (Windows/Linux)](./flow/input-leap-deployment.md)
 - [Samba SMB — unidades fantasma en Windows tras reinicio sin credenciales persistentes](./flow/samba-smb-windows-ghost-drives.md)
 
 __Herramientas (tools)__:
@@ -55,6 +55,7 @@ __Operaciones (ops)__:
   - [SOP-002: Despliegue de servicio Systemd a nivel de sistema (Root)](./ops/sop/SOP-002-despliegue-servicio-root.md)
   - [SOP-003: Creación de servicio Systemd a nivel de usuario (`systemd --user`)](./ops/sop/SOP-003-despliegue-servicio-user.md)
   - [SOP-004: Configuración y persistencia de cliente Input Leap en Windows](./ops/sop/SOP-004-cliente-input-leap-windows.md)
+  - [SOP-007: Configuración y persistencia de cliente Input Leap en Linux (systemd --user)](./ops/sop/SOP-007-cliente-input-leap-linux.md)
   - [SOP-005: Despliegue de Bliss OS 14 en dual-boot mediante GRUB (sin pendrive)](./ops/sop/SOP-005-despliegue-bliss-os-grub.md)
   - [SOP-006: Mapeo persistente de unidades SMB en Windows (Samba sobre Tailscale)](./ops/sop/SOP-006-mapeo-persistente-unidades-smb-windows.md)
 - Incidentes:

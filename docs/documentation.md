@@ -308,8 +308,8 @@ Los siguientes 5 casos no son "los únicos 5 flujos posibles", sino **ejemplos r
 
 2. **Flujo Exploratorio / De lo táctico al estándar (Input Leap):**
    * *Desencadenante:* necesidad práctica de instalar Input Leap manualmente desde tarball y luego convertirlo en servicio estándar.
-   * *Secuencia real:* [RB-004](../ops/runbooks/RB-004-instalacion-input-leap-tarball.md) → [SOP-003](../ops/sop/SOP-003-despliegue-servicio-user.md) → [SOP-004](../ops/sop/SOP-004-cliente-input-leap-windows.md) → [Bitácora 2026-12-13](../ops/shift-logs/2026-12-13.md).
-   * *Referencia relacionada:* `RB-004` cita en `Relacionados` a la guía genérica [software-installation.md](./guides/software-installation.md).
+   * *Secuencia real:* [RB-004](../ops/runbooks/RB-004-instalacion-input-leap-tarball.md) → [SOP-003](../ops/sop/SOP-003-despliegue-servicio-user.md) (servidor) → cliente según SO: [SOP-004](../ops/sop/SOP-004-cliente-input-leap-windows.md) (Windows) / [SOP-007](../ops/sop/SOP-007-cliente-input-leap-linux.md) (Linux) → [Bitácora 2026-12-13](../ops/shift-logs/2026-12-13.md).
+   * *Referencia relacionada:* `RB-004` cita en `Relacionados` a la guía genérica [software-installation.md](./guides/software-installation.md); el flujo completo está trazado en [flow/input-leap-deployment.md](../flow/input-leap-deployment.md).
 
 3. **Flujo Diseño → Estandarización (VSCodium Web / `systemd`):**
    * *Desencadenante:* estandarizar como SOP reutilizable el servicio `systemd` diseñado dentro de una guía de arquitectura.

@@ -63,5 +63,7 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | Máquina virtual (VM) | Computadora simulada por software con su propio SO. | Más pesada que contenedor. | contenedor |
 | SMB/CIFS | Protocolo para compartir archivos/carpetas en red (Windows/Samba). | Unidad de red mapeada. | Samba |
 | Samba | Servicio Linux que comparte archivos/impresoras usando SMB/CIFS. | Share para Windows. | SMB/CIFS |
+| Input Leap | Software KVM (teclado/video/mouse) por red para controlar varios equipos con un solo teclado y mouse; fork de Barrier. | Servidor (`input-leaps`) comparte; cliente (`input-leapc`) se conecta. | KVM (software), systemd |
+| KVM (software) | Aquí: compartir teclado y mouse entre equipos por red (no es virtualización KVM del kernel). | Input Leap/Barrier. | Input Leap |
 | Zabbix | Herramienta de monitoreo para métricas y alertas de infraestructura. | Alerta por CPU/disco/servicio caído. | monitoreo |
 | Ansible | Herramienta para automatizar configuración de servidores por SSH. | Playbooks YAML idempotentes. | automatización, SSH |

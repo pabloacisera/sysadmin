@@ -5,7 +5,7 @@
 * **Alcance:** Estaciones cliente Windows (`input-leapc.exe` / `input-leap.exe`) conectadas al servidor KVM Debian (`SOP-003`)
 * **Anterior:** [`SOP-003`: Creación de servicio Systemd a nivel de usuario](../sop/SOP-003-despliegue-servicio-user.md)
 * **Siguiente:** [Bitácora `2026-12-13`](../shift-logs/2026-12-13.md)
-* **Relacionados:** [`RB-004`: Instalación manual de Input Leap desde Tarball](../runbooks/RB-004-instalacion-input-leap-tarball.md)
+* **Relacionados:** [`SOP-007`: Cliente Input Leap en Linux (alternativa)](./SOP-007-cliente-input-leap-linux.md), [`RB-004`: Instalación manual de Input Leap desde Tarball](../runbooks/RB-004-instalacion-input-leap-tarball.md), [Flujo: Input Leap](../../flow/input-leap-deployment.md)
 
 ---
 

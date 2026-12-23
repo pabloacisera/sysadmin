@@ -3,8 +3,8 @@
 ## Metadatos
 * **ID / Caso:** `SOP-003` · `input-leap` / `systemd-user` (Flujo Exploratorio)
 * **Anterior:** [`RB-004`: Instalación manual de Input Leap desde Tarball](../runbooks/RB-004-instalacion-input-leap-tarball.md)
-* **Siguiente:** [`SOP-004`: Configuración y persistencia de cliente Input Leap en Windows](./SOP-004-cliente-input-leap-windows.md)
-* **Relacionados:** [`SOP-002`: Despliegue de servicio Systemd a nivel de sistema (Root)](./SOP-002-despliegue-servicio-root.md), [Bitácora `2026-12-13`](../shift-logs/2026-12-13.md)
+* **Siguiente:** Configuración del cliente según SO — [`SOP-004` (Windows)](./SOP-004-cliente-input-leap-windows.md) / [`SOP-007` (Linux)](./SOP-007-cliente-input-leap-linux.md)
+* **Relacionados:** [`SOP-002`: Despliegue de servicio Systemd a nivel de sistema (Root)](./SOP-002-despliegue-servicio-root.md), [`SOP-007`: Cliente Input Leap en Linux](./SOP-007-cliente-input-leap-linux.md), [Bitácora `2026-12-13`](../shift-logs/2026-12-13.md), [Flujo: Input Leap](../../flow/input-leap-deployment.md)
 
 ---
 

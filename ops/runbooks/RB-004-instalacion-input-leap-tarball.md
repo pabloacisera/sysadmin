@@ -7,8 +7,8 @@
 * **Tiempo estimado:** 20/30 Minutos
 * **Permisos requeridos:** Acceso con privilegios `sudo`
 * **Anterior:** N/A (inicio del flujo operativo de Input Leap)
-* **Siguiente:** [`SOP-003`: Creación de servicio Systemd a nivel de usuario](../sop/SOP-003-despliegue-servicio-user.md)
-* **Relacionados:** [Bitácora `2026-12-13`](../shift-logs/2026-12-13.md), [Guía: Instalación de aplicaciones en Debian (`.deb` vs `.tar.gz`)](../../docs/guides/software-installation.md)
+* **Siguiente:** [`SOP-003`: Creación de servicio Systemd a nivel de usuario (servidor)](../sop/SOP-003-despliegue-servicio-user.md)
+* **Relacionados:** [`SOP-007`: Cliente Input Leap en Linux](../sop/SOP-007-cliente-input-leap-linux.md), [Bitácora `2026-12-13`](../shift-logs/2026-12-13.md), [Guía: Instalación de aplicaciones en Debian (`.deb` vs `.tar.gz`)](../../docs/guides/software-installation.md), [Flujo: Input Leap](../../flow/input-leap-deployment.md)
 
 ---
 

@@ -18,5 +18,5 @@ Esta carpeta agrupa los **flujos de trazabilidad** del repositorio: cada archivo
 |---|---|---|---|
 | [GLPI — Access denied en base de datos durante instalación](./glpi-db-access-denied.md) | Reactivo / Incidente | `INC-013` → `INC-2026-15` → `RB-005` → `Shift-log 2026-12-15` | Cerrado |
 | [Audio Realtek ALC887 — sin salida tras arranque en frío](./audio-alc887-pulseaudio.md) | Reactivo / Incidente | `INC-012` → `INC-2026-12` → `RB-002` → `Shift-log 2026-12-12` | Pendiente de validación (reinicio en frío) |
-| [Input Leap — despliegue server Linux + cliente Windows](./input-leap-deployment.md) | Planificado / Despliegue | `RB-004` → `SOP-003` → `SOP-004` → `Shift-log 2026-12-13` | En validación operativa |
+| [Input Leap — despliegue server Linux + cliente (Windows/Linux)](./input-leap-deployment.md) | Planificado / Despliegue | `RB-004` → `SOP-003` → (`SOP-004` Windows / `SOP-007` Linux) → `Shift-log 2026-12-13` | En validación operativa |
 | [Samba SMB — unidades fantasma en Windows tras reinicio sin credenciales persistentes](./samba-smb-windows-ghost-drives.md) | Reactivo / Incidente | `INC-014` → `INC-2026-20` → `RB-006` → `Shift-log 2026-12-20` | Cerrado |
