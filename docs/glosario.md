@@ -46,7 +46,12 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | Clave SSH | Par de claves para autenticarse sin contraseña (más seguro). | `ed25519`. | SSH |
 | Firewall | Filtro que permite o bloquea tráfico de red según reglas. | `ufw`, firewall de Windows. | puerto (red) |
 | NAT | Traducción de direcciones de red; suele ocultar IPs privadas detrás de una pública. | Router doméstico. | Tailscale |
-| Tailscale | Red privada (VPN overlay) que conecta equipos de forma simple y segura. | Acceso por IP `100.x` / MagicDNS. | NAT, SSH |
+| Tailscale | Red privada (VPN overlay) que conecta equipos de forma simple y segura. | Acceso por IP `100.x` / MagicDNS. | NAT, SSH, RDP |
+| MagicDNS | Resolución automática de nombres dentro de una red Tailscale (*tailnet*). | `nombre.tailXXXX.ts.net` en lugar de la IP `100.x`. | Tailscale, DNS |
+| RDP | Protocolo para ver y controlar el escritorio de otro equipo por red. | Usa el puerto TCP 3389; en Windows se abre con `mstsc`. | puerto (red), xrdp, FreeRDP |
+| xrdp | Servidor RDP en Linux: recibe conexiones hacia el escritorio Linux. | `sudo systemctl enable --now xrdp`. | RDP, FreeRDP |
+| FreeRDP (`xfreerdp`) | Cliente RDP en Linux: inicia conexiones hacia Windows o hacia `xrdp`. | `xfreerdp /u:usuario /v:IP`. | RDP, xrdp |
+| `mstsc` | Cliente de «Conexión a Escritorio remoto» incluido en Windows. | Se abre escribiendo `mstsc` en Ejecutar o PowerShell. | RDP |
 | Backup (respaldo) | Copia de datos para poder recuperarlos ante fallos o borrados. | Regla 3-2-1. | restore |
 | Restore (restauración) | Recuperar datos desde un backup. | Probar el restore valida el backup. | backup |
 | Runbook | Procedimiento paso a paso para resolver una falla o tarea operativa conocida. | `RB-002` audio. | SOP, incidente |

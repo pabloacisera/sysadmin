@@ -18,6 +18,7 @@ __Guias__:
 - [Guía completa de ssh-keygen](./docs/guides/guia-ssh-keygen.md)
 - [Despliegue de Bliss OS (Android-x86) en hardware legacy](./docs/guides/bliss-os-x86-deployment.md)
 - [Actualización del PATH del shell para OpenCode (Bash)](./docs/guides/update-shell.md)
+- [Acceso remoto RDP entre Linux y Windows (LAN y Tailscale)](./docs/guides/acceso-remoto-rdp-linux-windows.md)
 - [Ruta de estudio de redes (NetAcad)](./docs/network/guide.md)
 
 __Flujos de trazabilidad (flow)__:
@@ -27,6 +28,7 @@ __Flujos de trazabilidad (flow)__:
 - [Audio Realtek ALC887 — sin salida tras arranque en frío](./flow/audio-alc887-pulseaudio.md)
 - [Input Leap — despliegue server Linux + cliente (Windows/Linux)](./flow/input-leap-deployment.md)
 - [Samba SMB — unidades fantasma en Windows tras reinicio sin credenciales persistentes](./flow/samba-smb-windows-ghost-drives.md)
+- [Acceso remoto RDP entre Linux y Windows (hotspot → Tailscale)](./flow/rdp-acceso-remoto-hotspot-tailscale.md)
 
 __Herramientas (tools)__:
 
@@ -35,6 +37,8 @@ __Herramientas (tools)__:
 - [QEMU](./tools/qemu.md)
 - [Samba](./tools/samba.md)
 - [Tailscale](./tools/tailscale.md)
+- [xrdp](./tools/xrdp.md)
+- [FreeRDP](./tools/freerdp.md)
 - [SystemRescue](./tools/system-rescue.md)
 - [Clonezilla](./tools/clonezilla.md)
 - [Memtest86+](./tools/memtest.md)
