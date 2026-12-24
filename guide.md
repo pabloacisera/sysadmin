@@ -56,6 +56,7 @@ __Operaciones (ops)__:
   - [RB-004: Instalación manual de Input Leap en Debian 12 desde Tarball](./ops/runbooks/RB-004-instalacion-input-leap-tarball.md)
   - [RB-005: Resolución de error Access Denied en base de datos durante instalación de GLPI](./ops/runbooks/RB-005-error-permisos-bd-glpi.md)
   - [RB-006: Limpieza de unidades SMB fantasma en Windows (no se desconectan tras caída del servidor)](./ops/runbooks/RB-006-limpieza-unidades-smb-fantasma-windows.md)
+  - [RB-007: Restaurar el listener `rdp-tcp` (puerto 3389) cuando `TermService` está colgado en Windows](./ops/runbooks/RB-007-restaurar-listener-rdp-termservice-windows.md)
 - SOPs:
   - [SOP-001: Respaldo de datos previo a formateo o mantenimiento planificado](./ops/sop/SOP-001-backup-pre-mantenimiento.md)
   - [SOP-002: Despliegue de servicio Systemd a nivel de sistema (Root)](./ops/sop/SOP-002-despliegue-servicio-root.md)
