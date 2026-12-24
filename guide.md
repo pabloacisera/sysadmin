@@ -78,6 +78,7 @@ __Operaciones (ops)__:
   - [INC-012: Sin salida de audio analógica tras arranque en frío](./ops/tickets/pendients/INC-012.md)
   - [INC-013: Error Access Denied al inicializar base de datos en instalador web de GLPI](./ops/tickets/pendients/INC-013.md)
   - [INC-014: Unidades SMB persistentes no reconectan y quedan fantasma tras reinicio del cliente Windows](./ops/tickets/pendients/INC-014.md)
+  - [INC-015: Windows no levanta el listener `rdp-tcp` en el puerto 3389 y falla la conexión RDP desde Linux](./ops/tickets/pendients/INC-015.md)
 
 __Talleres__:
 
