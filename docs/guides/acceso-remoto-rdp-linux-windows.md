@@ -122,4 +122,5 @@ flowchart LR
 | `mstsc` conecta pero queda pantalla negra | Debian sin entorno de escritorio instalado o sesión X11 no inicia; instalar un entorno liviano (`sudo apt install xfce4`) y definirlo en `~/.xsession` con `exec startxfce4`. |
 | «Error de autenticación» al entrar a Debian | El usuario debe existir en Linux, tener contraseña activa y no estar restringido a `root`; `xrdp` usa PAM del sistema. |
 | `xfreerdp3` falla contra Windows | Verificar que «Escritorio remoto» esté habilitado, que el usuario tenga permiso y que el firewall de Windows permita RDP en la red usada (LAN o Tailscale). |
+| Windows no crea el listener `rdp-tcp` ni escucha en `3389` | Puede haber servicios dependientes detenidos, `TermService` colgado o un certificado RDP sin clave privada; seguir [RB-007: Restaurar el listener `rdp-tcp`](../../ops/runbooks/RB-007-restaurar-listener-rdp-termservice-windows.md). |
 | Funciona por hotspot pero no por Tailscale | Comprobar `tailscale status` en ambos equipos y que se usó la IP `100.x` / nombre MagicDNS, no la IP del hotspot. |

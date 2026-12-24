@@ -30,6 +30,7 @@ __Flujos de trazabilidad (flow)__:
 - [Input Leap — despliegue server Linux + cliente (Windows/Linux)](./flow/input-leap-deployment.md)
 - [Samba SMB — unidades fantasma en Windows tras reinicio sin credenciales persistentes](./flow/samba-smb-windows-ghost-drives.md)
 - [Acceso remoto RDP entre Linux y Windows (hotspot → Tailscale)](./flow/rdp-acceso-remoto-hotspot-tailscale.md)
+- [RDP — Windows no crea el listener `rdp-tcp` (`TermService` colgado)](./flow/rdp-term-service-listener-windows.md)
 
 __Herramientas (tools)__:
 

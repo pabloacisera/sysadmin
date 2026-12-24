@@ -52,6 +52,14 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | xrdp | Servidor RDP en Linux: recibe conexiones hacia el escritorio Linux. | `sudo systemctl enable --now xrdp`. | RDP, FreeRDP |
 | FreeRDP (`xfreerdp3`) | Cliente RDP en Linux: inicia conexiones hacia Windows o hacia `xrdp`. | `xfreerdp3 /u:usuario /v:IP` (Debian 13; en Debian 12 era `xfreerdp`). | RDP, xrdp |
 | `mstsc` | Cliente de «Conexión a Escritorio remoto» incluido en Windows. | Se abre escribiendo `mstsc` en Ejecutar o PowerShell. | RDP |
+| TermService | Servicio de Windows que gestiona las sesiones de Escritorio remoto (RDP). | Si queda colgado, no levanta el listener `rdp-tcp`. | RDP, SessionEnv, UmRdpService |
+| SessionEnv | Servicio dependiente de RDP que aplica la configuración del entorno de sesión en Windows. | Debe estar iniciado para que funcione RDP. | TermService |
+| UmRdpService | Servicio dependiente de RDP para redirección de dispositivos locales en la sesión remota. | Debe estar iniciado junto con `SessionEnv`. | TermService |
+| `rdp-tcp` | Nombre del listener de RDP en Windows; escucha en TCP `3389`. | `qwinsta` muestra `rdp-tcp` en estado `Listen`. | RDP, TermService |
+| TLS (*Transport Layer Security*) | Protocolo de cifrado usado por RDP (`SecurityLayer = 2`); requiere certificado con clave privada. | En Windows usa el almacén `Remote Desktop` y `TSSecKeySet1`. | RDP, NLA |
+| NLA (*Network Level Authentication*) | Autenticación del usuario antes de abrir la sesión gráfica RDP (`UserAuthentication = 1`). | Desactivarla temporalmente para diagnosticar debilita la seguridad. | RDP, TLS |
+| `certutil` | Comando de Windows para consultar y gestionar el almacén de certificados. | `certutil -store "Remote Desktop"`. | TLS, RDP |
+| `qwinsta` | Comando de Windows que muestra sesiones y listeners RDP. | `qwinsta` → `rdp-tcp` en `Listen`. | `rdp-tcp` |
 | Backup (respaldo) | Copia de datos para poder recuperarlos ante fallos o borrados. | Regla 3-2-1. | restore |
 | Restore (restauración) | Recuperar datos desde un backup. | Probar el restore valida el backup. | backup |
 | Runbook | Procedimiento paso a paso para resolver una falla o tarea operativa conocida. | `RB-002` audio. | SOP, incidente |
