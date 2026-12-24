@@ -50,6 +50,8 @@ sudo chmod 600 /root/.smbcredentials-shared
 
 > Reemplazar `<usuario_samba>` y `<contraseña_samba>` por los valores reales. No commitear ni compartir este archivo.
 
+> Si aun no lo hiciste ejecuta `sudo smbpasswd -a <user>` para establecer la credencial que deberas colocar en el archivo e configuración.
+
 ### 4. Prueba de montaje manual (validación previa)
 Montar una vez de forma manual para confirmar conectividad y credenciales antes de hacerlo persistente:
 
