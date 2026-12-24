@@ -115,3 +115,6 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | RJ45 | Conector típico de cable de red de par trenzado. | Cable Cat6 con RJ45. | NIC, switch |
 | SFP/SFP+ | Puerto/módulo para fibra o DAC en equipos de red/servidores. | Enlace 10G DAC. | NIC, switch |
 | PoE | Alimentación eléctrica entregada por el cable de red Ethernet. | AP alimentado por switch. | switch, AP |
+| tar | Herramienta para agrupar archivos/directorios en un solo archivo (.tar/tarball); suele combinarse con compresión. | `tar -czvf backup.tar.gz carpeta/`. | backup, compresión |
+| Tarball | Archivo resultante de `tar` (agrupa muchos archivos en uno), comprimido o no. | `proyecto.tar.gz`. | tar, compresión |
+| Compresión | Reducir tamaño de datos con un algoritmo (gzip, xz, zstd, etc.). | `.tar.gz` = tar + gzip. | tar, backup |

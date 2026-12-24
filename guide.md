@@ -45,6 +45,7 @@ __Herramientas (tools)__:
 - [Memtest86+](./tools/memtest.md)
 - [ShredOS](./tools/shredos.md)
 - [Super Grub2 Disk](./tools/supergrub.md)
+- [tar](./tools/tar.md)
 
 __Operaciones (ops)__:
 
