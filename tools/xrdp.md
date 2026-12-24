@@ -12,12 +12,12 @@ Escucha por defecto en el **puerto TCP 3389** y crea una sesión gráfica para c
 
 ## Qué NO hace
 
-`xrdp` **no es un cliente**: no sirve para que Linux se conecte al escritorio remoto de Windows. Para ese sentido se usa [FreeRDP](./freerdp.md) (`xfreerdp`).
+`xrdp` **no es un cliente**: no sirve para que Linux se conecte al escritorio remoto de Windows. Para ese sentido se usa [FreeRDP](./freerdp.md) (`xfreerdp3`).
 
 | Sentido de la conexión | Servidor | Cliente |
 |---|---|---|
 | Windows → Linux | `xrdp` en Linux | `mstsc` en Windows |
-| Linux → Windows | «Escritorio remoto» de Windows | `xfreerdp` (FreeRDP) en Linux |
+| Linux → Windows | «Escritorio remoto» de Windows | `xfreerdp3` (FreeRDP) en Linux |
 
 ## Seguridad
 

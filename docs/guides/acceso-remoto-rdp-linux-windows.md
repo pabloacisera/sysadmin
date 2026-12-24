@@ -13,7 +13,7 @@
 | Sentido de la conexión | Servidor (recibe) | Cliente (se conecta) |
 |---|---|---|
 | Windows → Linux | [`xrdp`](../../tools/xrdp.md) en Debian | `mstsc` («Conexión a Escritorio remoto») en Windows |
-| Linux → Windows | «Escritorio remoto» de Windows | [`xfreerdp`](../../tools/freerdp.md) (FreeRDP) en Debian |
+| Linux → Windows | «Escritorio remoto» de Windows | [`xfreerdp3`](../../tools/freerdp.md) (FreeRDP) en Debian |
 
 > `xrdp` **no** permite conectarse desde Linux al escritorio de Windows; para eso se usa FreeRDP.
 
@@ -65,9 +65,11 @@ El ejercicio se repite en dos escenarios para comprobar que el acceso remoto no 
 2. En Debian, instalá el cliente y conectate:
 
    ```bash
-   sudo apt install freerdp2-x11 -y
-   xfreerdp /u:usuario /v:IP_LAN_WINDOWS /size:1280x800
+   sudo apt install freerdp3-x11 -y
+   xfreerdp3 /u:usuario /v:IP_LAN_WINDOWS /size:1280x800
    ```
+
+   > En Debian 13 (*trixie*) el paquete es `freerdp3-x11` y el binario `xfreerdp3`; en Debian 12 (*bookworm*) era `freerdp2-x11` / `xfreerdp`.
 
 3. **Criterio de éxito:** se abre la sesión de Windows desde Debian (pedirá la contraseña de Windows).
 
@@ -84,7 +86,7 @@ El ejercicio se repite en dos escenarios para comprobar que el acceso remoto no 
 ### Paso 2: Repetir las dos conexiones RDP
 
 1. **Windows → Debian:** en `mstsc`, ingresá la IP `100.x` (o el nombre MagicDNS) de Debian y las credenciales de Linux. No hace falta reinstalar `xrdp`.
-2. **Debian → Windows:** ejecutá `xfreerdp /u:usuario /v:IP_TAILSCALE_WINDOWS /size:1280x800` con la IP `100.x` (o nombre MagicDNS) de Windows.
+2. **Debian → Windows:** ejecutá `xfreerdp3 /u:usuario /v:IP_TAILSCALE_WINDOWS /size:1280x800` con la IP `100.x` (o nombre MagicDNS) de Windows.
 3. **Criterio de éxito:** ambas conexiones funcionan aunque los equipos estén en hotspots o redes distintas, sin abrir puertos en ningún router.
 
 ### Arquitectura
@@ -96,7 +98,7 @@ flowchart LR
     Windows["Laptop Windows<br/>mstsc (cliente) + Escritorio remoto (servidor)<br/>100.x.x.20"]
   end
   Windows -->|"mstsc → xrdp (3389)"| Debian
-  Debian -->|"xfreerdp → Escritorio remoto (3389)"| Windows
+  Debian -->|"xfreerdp3 → Escritorio remoto (3389)"| Windows
   Debian -. "túnel cifrado Tailscale" .- Windows
 ```
 
@@ -119,5 +121,5 @@ flowchart LR
 |---|---|
 | `mstsc` conecta pero queda pantalla negra | Debian sin entorno de escritorio instalado o sesión X11 no inicia; instalar un entorno liviano (`sudo apt install xfce4`) y definirlo en `~/.xsession` con `exec startxfce4`. |
 | «Error de autenticación» al entrar a Debian | El usuario debe existir en Linux, tener contraseña activa y no estar restringido a `root`; `xrdp` usa PAM del sistema. |
-| `xfreerdp` falla contra Windows | Verificar que «Escritorio remoto» esté habilitado, que el usuario tenga permiso y que el firewall de Windows permita RDP en la red usada (LAN o Tailscale). |
+| `xfreerdp3` falla contra Windows | Verificar que «Escritorio remoto» esté habilitado, que el usuario tenga permiso y que el firewall de Windows permita RDP en la red usada (LAN o Tailscale). |
 | Funciona por hotspot pero no por Tailscale | Comprobar `tailscale status` en ambos equipos y que se usó la IP `100.x` / nombre MagicDNS, no la IP del hotspot. |
