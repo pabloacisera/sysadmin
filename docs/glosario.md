@@ -75,3 +75,43 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | KVM (software) | Aquí: compartir teclado y mouse entre equipos por red (no es virtualización KVM del kernel). | Input Leap/Barrier. | Input Leap |
 | Zabbix | Herramienta de monitoreo para métricas y alertas de infraestructura. | Alerta por CPU/disco/servicio caído. | monitoreo |
 | Ansible | Herramienta para automatizar configuración de servidores por SSH. | Playbooks YAML idempotentes. | automatización, SSH |
+| CPU (procesador) | Componente que ejecuta instrucciones de programas y coordina el sistema. | Intel/AMD; núcleos e hilos. | RAM, chipset |
+| Chipset | Circuito de la placa madre que gestiona periféricos y compatibilidad (USB, SATA, PCIe del chipset, etc.). | PCH en Intel. | CPU, placa madre |
+| Placa madre (motherboard) | Placa principal que conecta y alimenta los componentes de la computadora. | ATX/mATX/ITX. | CPU, chipset, VRM |
+| VRM | Módulo regulador de voltaje; convierte 12 V en el voltaje bajo y estable que necesita la CPU u otros chips. | Fases de alimentación. | PSU, CPU |
+| MOSFET | Transistor que actúa como interruptor rápido; en un VRM conmuta la energía. | Parte de las fases del VRM. | VRM |
+| PSU (fuente de alimentación) | Convierte corriente alterna de la pared en corriente continua para el equipo. | ATX 650 W 80 PLUS. | VRM |
+| PCIe | Bus de conexión de alta velocidad por carriles (*lanes*) para expansión y almacenamiento. | GPU x16, NVMe x4. | NIC, GPU, SSD |
+| BIOS/UEFI | Firmware de la placa madre que inicializa el hardware y arranca el sistema. | Configurar boot order / Secure Boot. | POST, firmware |
+| POST | Autoprueba de encendido; chequeo inicial de hardware al arrancar. | Beeps/LEDs de error. | BIOS/UEFI |
+| RAM | Memoria temporal de trabajo; pierde datos al apagar. | DDR4/DDR5. | almacenamiento, swap |
+| ECC | Memoria que detecta y corrige algunos errores de bits. | Común en servidores. | RAM, servidor |
+| DIMM / SO-DIMM | Formatos físicos de módulos de RAM (escritorio/portátil). | SO-DIMM en notebooks. | RAM |
+| DDR | Tipo de RAM de doble tasa de datos; generaciones no compatibles entre sí. | DDR4 ≠ DDR5. | RAM |
+| XMP/EXPO | Perfiles que aplican la velocidad/latencias configuradas del módulo de RAM. | Se activan en BIOS/UEFI. | RAM, BIOS/UEFI |
+| Swap (memoria virtual) | Espacio en disco usado como extensión de RAM cuando falta memoria. | Lento comparado con RAM. | RAM |
+| Almacenamiento | Medio persistente donde se guardan SO y datos. | HDD, SSD, NVMe. | RAM, backup |
+| HDD | Disco mecánico con platos; barato y más lento. | Bueno para backups masivos. | almacenamiento |
+| SSD | Almacenamiento sólido sin partes móviles. | SATA o NVMe. | almacenamiento, NVMe |
+| NVMe | Protocolo de almacenamiento rápido sobre PCIe. | M.2 NVMe. | SSD, PCIe |
+| M.2 | Formato físico de tarjeta para SSDs (puede ser SATA o NVMe). | M.2 2280. | SSD, NVMe |
+| SATA | Interfaz/protocolo común para discos y SSDs 2,5"/3,5". | SSD SATA 2,5". | HDD, SSD |
+| SMART | Datos de autodiagnóstico del disco (salud, errores, desgaste). | `smartctl`. | HDD, SSD |
+| RAID | Combina varios discos para rendimiento y/o tolerancia a fallos. | RAID 1 espejo, RAID 5 paridad. | backup, HBA |
+| HBA | Adaptador que conecta discos al sistema/controladora (a menudo en modo passthrough). | Usado con ZFS/RAID por software. | RAID, servidor |
+| Hot-swap | Reemplazo de un componente (disco/fuente) con el equipo encendido. | Bahías frontales de servidor. | servidor, RAID |
+| Servidor | Computadora diseñada para dar servicios a otros equipos de forma continua. | Servidor rack 24/7. | rack, BMC |
+| Rack | Bastidor estandarizado para montar equipos de TI. | Rack 19", 42U. | U, PDU |
+| U (unidad de rack) | Unidad de altura en un rack: 1U = 1,75 pulgadas (44,45 mm). | Servidor 2U. | rack |
+| BMC / IPMI | Controlador de gestión remota del servidor (encendido, consola, sensores) independiente del SO. | iDRAC/iLO. | servidor |
+| PDU | Regleta de distribución eléctrica para rack. | PDU A+B. | UPS, rack |
+| UPS | Batería/energía de respaldo ante cortes eléctricos. | Apagado ordenado. | PDU |
+| GPU | Procesador gráfico; también usado para cómputo paralelo. | Integrada o dedicada. | VRM, PCIe |
+| NIC (adaptador de red) | Tarjeta/interfaz que conecta un equipo a la red. | Ethernet 1 GbE, SFP+. | switch, router |
+| Switch | Equipo que conecta dispositivos dentro de una misma red local (LAN). | Switch ToR en rack. | NIC, VLAN |
+| Router | Equipo que conecta redes distintas y enruta tráfico entre ellas. | Borde LAN/Internet. | switch, firewall |
+| Access Point (AP) | Punto de acceso que brinda Wi-Fi a una red cableada. | AP en oficina. | switch |
+| Patch panel | Panel donde termina el cableado estructurado para conectarlo ordenadamente al switch. | Parcheo en rack. | switch, rack |
+| RJ45 | Conector típico de cable de red de par trenzado. | Cable Cat6 con RJ45. | NIC, switch |
+| SFP/SFP+ | Puerto/módulo para fibra o DAC en equipos de red/servidores. | Enlace 10G DAC. | NIC, switch |
+| PoE | Alimentación eléctrica entregada por el cable de red Ethernet. | AP alimentado por switch. | switch, AP |

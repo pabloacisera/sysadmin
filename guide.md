@@ -3,7 +3,8 @@
 1. [Nociones Generales](./docs/sysadmin.md)
 2. [ITSM, ITIL y Gestión de Tickets](./docs/itsm.md)
 3. [Documentación](./docs/documentation.md)
-4. [Glosario (canónico)](./docs/glosario.md)
+4. [Hardware y componentes físicos](./docs/hardware.md)
+5. [Glosario (canónico)](./docs/glosario.md)
 
 __Guias__:
 
