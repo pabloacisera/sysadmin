@@ -76,6 +76,7 @@ __Operaciones (ops)__:
   - [2026-12-13 — Turno Mañana / Tarde](./ops/shift-logs/2026-12-13.md)
   - [2026-12-15 — Turno Mañana](./ops/shift-logs/2026-12-15.md)
   - [2026-12-20 — Turno Mañana / Noche](./ops/shift-logs/2026-12-20.md)
+  - [2026-12-24 — Turno Mañana / Tarde](./ops/shift-logs/2026-12-24.md)
 - Tickets:
   - [INC-012: Sin salida de audio analógica tras arranque en frío](./ops/tickets/pendients/INC-012.md)
   - [INC-013: Error Access Denied al inicializar base de datos en instalador web de GLPI](./ops/tickets/pendients/INC-013.md)
