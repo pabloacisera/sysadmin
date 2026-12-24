@@ -69,6 +69,7 @@ __Operaciones (ops)__:
   - [INC-2026-12: Pérdida total de salida de audio (PulseAudio / ALSA)](./ops/incidents/inc-2026-12-audio-alc887.md)
   - [INC-2026-15: Bloqueo de instalación de GLPI por Access Denied en MariaDB](./ops/incidents/inc-2026-15-glpi-db-access-denied.md)
   - [INC-2026-20: Unidades SMB "fantasma" en Windows tras caída/reinicio sin credenciales persistentes](./ops/incidents/inc-2026-20-samba-unidades-fantasma-windows.md)
+  - [INC-2026-24: Windows no crea el listener `rdp-tcp` por `TermService` colgado y certificado RDP sin clave privada](./ops/incidents/inc-2026-24-rdp-term-service-listener-windows.md)
 - Bitácoras de turno:
   - [2026-12-12 — Turno Tarde](./ops/shift-logs/2026-12-12.md)
   - [2026-12-13 — Turno Mañana / Tarde](./ops/shift-logs/2026-12-13.md)
