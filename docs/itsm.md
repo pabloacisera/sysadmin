@@ -61,7 +61,7 @@ En ITSM no se mezclan las emergencias con los pedidos rutinarios. Todo ticket de
 
 | Tipo de Ticket | Prefijo | Definición | Ejemplo en Infraestructura | Documento `/ops` vinculado |
 | :--- | :--- | :--- | :--- | :--- |
-| **Incidente** | `INC` | Interrupción no planificada de un servicio o degradación de su calidad. El objetivo es **restaurar el servicio rápido**. | Error `HTTP 502 Bad Gateway` en `gestionmr.artisandevs.site` o caída de túnel Cloudflare. | Se ejecuta un **Runbook** (`/ops/runbooks`) y se registra en la **Bitácora** (`/ops/shift-logs`). |
+| **Incidente** | `INC` | Interrupción no planificada de un servicio o degradación de su calidad. El objetivo es **restaurar el servicio rápido**. | Error `HTTP 502 Bad Gateway` en `gestionmr.artisancloud.online` o caída de túnel Cloudflare. | Se ejecuta un **Runbook** (`/ops/runbooks`) y se registra en la **Bitácora** (`/ops/shift-logs`). |
 | **Problema** | `PRB` | Investigación de la **causa raíz** detrás de uno o más incidentes graves o repetitivos. | El servidor Nginx se cae cada lunes por agotamiento de inodos en `/var/log`. | Se documenta un **Post-Mortem / RCA** (`/ops/incidents`) con acciones preventivas. |
 | **Solicitud de Servicio** | `REQ` | Pedido rutinario, planificado y preaprobado por parte de un usuario o equipo. | Alta de un nuevo subdominio con SSL, creación de usuario SSH o entrega de credenciales. | Se ejecuta siguiendo un **SOP** (`/ops/sops`) paso a paso. |
 | **Cambio** | `CHG` | Modificación planificada de riesgo sobre sistemas o infraestructura en producción. | Actualización mayor de PostgreSQL 15 a PostgreSQL 17 o migración de servidor. | Exige aprobar un **RFC / Registro de Cambio** (`/ops/changes`) con plan de *rollback*. |

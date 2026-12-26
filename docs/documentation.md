@@ -29,7 +29,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 > **Entornos cubiertos:** Producción (AWS EC2, Nginx, Cloudflare Tunnel)
 >
 > **Incidentes**
-> * **16:12** — Alerta `HTTP 502 Bad Gateway` en `gestionmr.artisandevs.site`. Servicio de backend Node.js saturado por pico de consultas. Estado: **Resuelto (16:28)**.
+> * **16:12** — Alerta `HTTP 502 Bad Gateway` en `gestionmr.artisancloud.online`. Servicio de backend Node.js saturado por pico de consultas. Estado: **Resuelto (16:28)**.
 >
 > **Tareas ejecutadas**
 > * **16:20** — Reinicio controlado del servicio `gestionmr.service` vía `systemctl restart` y limpieza de caché en Cloudflare.
@@ -58,7 +58,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 > **Servicio:** `cloudflared` | **Severidad:** Alta | **Tiempo est.:** 5 min
 >
 > **Disparador**
-> * Alerta de monitoreo externo: `Error 1033 - Argo Tunnel error` o caída de conectividad hacia `artisandevs.site`.
+> * Alerta de monitoreo externo: `Error 1033 - Argo Tunnel error` o caída de conectividad hacia `artisancloud.online`.
 >
 > **1. Verificaciones previas**
 > ```bash
@@ -77,7 +77,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 > ```
 >
 > **3. Validación**
-> * El comando `systemctl is-active cloudflared` debe devolver `active` y `curl -I https://gestionmr.artisandevs.site` debe retornar `HTTP/2 200`.
+> * El comando `systemctl is-active cloudflared` debe devolver `active` y `curl -I https://gestionmr.artisancloud.online` debe retornar `HTTP/2 200`.
 >
 > **4. Rollback**
 > * Si el binario actualizado falla tras un upgrade reciente, revertir paquete: `sudo apt install cloudflared=<version_anterior>` y reiniciar servicio.
@@ -161,7 +161,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 > **Ventana:** Domingo 2026-12-13, 02:00 a 04:00 UTC-3 | **Riesgo:** Alto
 >
 > **Impacto esperado**
-> * Corte total de escritura y lectura en `gestionmr.artisandevs.site` durante 25 minutos.
+> * Corte total de escritura y lectura en `gestionmr.artisancloud.online` durante 25 minutos.
 >
 > **Plan de implementación**
 > 1. Activar página de mantenimiento en Cloudflare.
