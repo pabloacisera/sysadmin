@@ -9,7 +9,7 @@
 - **Permisos:** Usuario con acceso al grupo `docker` o `root` en el host
 - **Anterior:** [INC-2026-15](../incidents/inc-2026-15-glpi-db-access-denied.md)
 - **Siguiente:** [Bitácora 2026-12-15](../shift-logs/2026-12-15.md)
-- **Relacionados:** [INC-013](../tickets/pendients/INC-013.md), [Despliegue de GLPI con Docker Compose](../../docs/guides/despliegue_de_glpi_con_docker_compose.md)
+- **Relacionados:** [INC-013](../tickets/pendients/INC-013.md), [Despliegue de GLPI con Docker Compose](../../docs/guides/despliegue-de-glpi-con-docker-compose.md)
 
 ## Disparador
 El asistente web de instalación de GLPI (`install/install.php`) falla en el **Paso 3: Inicialización de la base de datos** con el mensaje:

@@ -5,7 +5,7 @@ Guía práctica para levantar una instancia funcional de **GLPI** (gestión de s
 ## Metadatos
 
 * **Tipo:** Guía práctica de despliegue (`docs/guides/`)
-* **Relacionados:** [ITSM, ITIL y Gestión de Tickets](../itsm.md), [Flujo: GLPI Access denied en DB](../../flow/glpi-db-access-denied.md), [RB-005: Error Access Denied en DB](../../ops/runbooks/RB-005-error-permisos-bd-glpi.md)
+* **Relacionados:** [ITSM, ITIL y Gestión de Tickets](../modulo1/08-itsm-itil-y-tickets.md), [Flujo: GLPI Access denied en DB](../../flow/glpi-db-access-denied.md), [RB-005: Error Access Denied en DB](../../ops/runbooks/RB-005-error-permisos-bd-glpi.md)
 * **Sistema operativo objetivo:** Debian / Ubuntu Server (64 bits)
 
 ---
