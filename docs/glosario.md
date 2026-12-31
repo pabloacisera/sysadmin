@@ -52,6 +52,13 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | xrdp | Servidor RDP en Linux: recibe conexiones hacia el escritorio Linux. | `sudo systemctl enable --now xrdp`. | RDP, FreeRDP |
 | FreeRDP (`xfreerdp3`) | Cliente RDP en Linux: inicia conexiones hacia Windows o hacia `xrdp`. | `xfreerdp3 /u:usuario /v:IP` (Debian 13; en Debian 12 era `xfreerdp`). | RDP, xrdp |
 | `mstsc` | Cliente de «Conexión a Escritorio remoto» incluido en Windows. | Se abre escribiendo `mstsc` en Ejecutar o PowerShell. | RDP |
+| Visor de eventos (Event Viewer) | Consola de Windows para revisar registros del sistema y aplicaciones. | Útil para ver errores en la hora del fallo. | logs, Windows |
+| Cola de impresión | Lista de trabajos pendientes que Windows envía a una impresora. | Si se traba, no salen impresiones nuevas. | Print Spooler |
+| Print Spooler | Servicio de Windows que gestiona la cola de impresión. | Reiniciarlo puede destrabar impresiones. | cola de impresión |
+| `ipconfig` | Comando de Windows para ver la configuración IP, DNS y gateway. | `ipconfig /all`. | DNS, DHCP |
+| `nslookup` | Comando para consultar resolución DNS. | `nslookup dominio`. | DNS |
+| `tracert` | Comando de Windows para ver la ruta de red hacia un destino. | Similar a `traceroute` en Linux. | ping, ruta |
+| `Test-NetConnection` | Comando de PowerShell para probar conectividad y puertos TCP. | `Test-NetConnection host -Port 445`. | puerto (red), SMB/CIFS |
 | TermService | Servicio de Windows que gestiona las sesiones de Escritorio remoto (RDP). | Si queda colgado, no levanta el listener `rdp-tcp`. | RDP, SessionEnv, UmRdpService |
 | SessionEnv | Servicio dependiente de RDP que aplica la configuración del entorno de sesión en Windows. | Debe estar iniciado para que funcione RDP. | TermService |
 | UmRdpService | Servicio dependiente de RDP para redirección de dispositivos locales en la sesión remota. | Debe estar iniciado junto con `SessionEnv`. | TermService |
@@ -86,9 +93,9 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | CPU (procesador) | Componente que ejecuta instrucciones de programas y coordina el sistema. | Intel/AMD; núcleos e hilos. | RAM, chipset |
 | Chipset | Circuito de la placa madre que gestiona periféricos y compatibilidad (USB, SATA, PCIe del chipset, etc.). | PCH en Intel. | CPU, placa madre |
 | Placa madre (motherboard) | Placa principal que conecta y alimenta los componentes de la computadora. | ATX/mATX/ITX. | CPU, chipset, VRM |
-| VRM | Módulo regulador de voltaje; convierte 12 V en el voltaje bajo y estable que necesita la CPU u otros chips. | Fases de alimentación. | PSU, CPU |
-| MOSFET | Transistor que actúa como interruptor rápido; en un VRM conmuta la energía. | Parte de las fases del VRM. | VRM |
-| PSU (fuente de alimentación) | Convierte corriente alterna de la pared en corriente continua para el equipo. | ATX 650 W 80 PLUS. | VRM |
+| VRM | Módulo regulador de voltaje; convierte 12 V en el voltaje bajo y estable que necesita la CPU u otros chips. | Fases de alimentación. | PSU, CPU, bobina (inductor), capacitor, PWM |
+| MOSFET | Transistor que actúa como interruptor rápido; en un VRM conmuta la energía. | Parte de las fases del VRM. | VRM, transistor |
+| PSU (fuente de alimentación) | Convierte corriente alterna de la pared en corriente continua para el equipo. | ATX 650 W 80 PLUS. | VRM, corriente alterna / continua (AC/DC), tensión, corriente y potencia |
 | PCIe | Bus de conexión de alta velocidad por carriles (*lanes*) para expansión y almacenamiento. | GPU x16, NVMe x4. | NIC, GPU, SSD |
 | BIOS/UEFI | Firmware de la placa madre que inicializa el hardware y arranca el sistema. | Configurar boot order / Secure Boot. | POST, firmware |
 | POST | Autoprueba de encendido; chequeo inicial de hardware al arrancar. | Beeps/LEDs de error. | BIOS/UEFI |
@@ -111,18 +118,42 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | Servidor | Computadora diseñada para dar servicios a otros equipos de forma continua. | Servidor rack 24/7. | rack, BMC |
 | Rack | Bastidor estandarizado para montar equipos de TI. | Rack 19", 42U. | U, PDU |
 | U (unidad de rack) | Unidad de altura en un rack: 1U = 1,75 pulgadas (44,45 mm). | Servidor 2U. | rack |
-| BMC / IPMI | Controlador de gestión remota del servidor (encendido, consola, sensores) independiente del SO. | iDRAC/iLO. | servidor |
+| BMC / IPMI | Controlador de gestión remota del servidor (encendido, consola, sensores) independiente del SO. | iDRAC/iLO. | servidor, Redfish |
 | PDU | Regleta de distribución eléctrica para rack. | PDU A+B. | UPS, rack |
 | UPS | Batería/energía de respaldo ante cortes eléctricos. | Apagado ordenado. | PDU |
 | GPU | Procesador gráfico; también usado para cómputo paralelo. | Integrada o dedicada. | VRM, PCIe |
-| NIC (adaptador de red) | Tarjeta/interfaz que conecta un equipo a la red. | Ethernet 1 GbE, SFP+. | switch, router |
-| Switch | Equipo que conecta dispositivos dentro de una misma red local (LAN). | Switch ToR en rack. | NIC, VLAN |
+| NIC (adaptador de red) | Tarjeta/interfaz que conecta un equipo a la red. | Ethernet 1 GbE, SFP+. | switch, router, Ethernet, Wi-Fi, dirección MAC, PCIe |
+| Switch | Equipo que conecta dispositivos dentro de una misma red local (LAN). | Switch ToR en rack. | NIC, VLAN, Ethernet, dirección MAC |
 | Router | Equipo que conecta redes distintas y enruta tráfico entre ellas. | Borde LAN/Internet. | switch, firewall |
-| Access Point (AP) | Punto de acceso que brinda Wi-Fi a una red cableada. | AP en oficina. | switch |
+| Access Point (AP) | Punto de acceso que brinda Wi-Fi a una red cableada. | AP en oficina. | switch, Wi-Fi, SSID |
 | Patch panel | Panel donde termina el cableado estructurado para conectarlo ordenadamente al switch. | Parcheo en rack. | switch, rack |
-| RJ45 | Conector típico de cable de red de par trenzado. | Cable Cat6 con RJ45. | NIC, switch |
+| RJ45 | Conector típico de cable de red de par trenzado. | Cable Cat6 con RJ45. | NIC, switch, Ethernet, par trenzado |
 | SFP/SFP+ | Puerto/módulo para fibra o DAC en equipos de red/servidores. | Enlace 10G DAC. | NIC, switch |
 | PoE | Alimentación eléctrica entregada por el cable de red Ethernet. | AP alimentado por switch. | switch, AP |
 | tar | Herramienta para agrupar archivos/directorios en un solo archivo (.tar/tarball); suele combinarse con compresión. | `tar -czvf backup.tar.gz carpeta/`. | backup, compresión |
 | Tarball | Archivo resultante de `tar` (agrupa muchos archivos en uno), comprimido o no. | `proyecto.tar.gz`. | tar, compresión |
 | Compresión | Reducir tamaño de datos con un algoritmo (gzip, xz, zstd, etc.). | `.tar.gz` = tar + gzip. | tar, backup |
+| Tensión, corriente y potencia | Tensión (V, voltios) es la 'presión' eléctrica; corriente (I, amperios) es la carga que circula; potencia (P, watts) es la energía por segundo: `P = V × I`. | A 12 V, 120 W son 10 A; a 1,2 V son 100 A (por eso existe el VRM). | VRM, PSU, corriente alterna / continua (AC/DC) |
+| Resistencia (Ω) | Oposición de un material o componente al paso de la corriente; parte de la energía se convierte en calor. | Contactos flojos o cables finos se calientan por resistencia eléctrica. | tensión, corriente y potencia |
+| Corriente alterna / continua (AC/DC) | Alterna (AC) cambia de sentido periódicamente (red eléctrica); continua (DC) mantiene un sentido y polaridad fijos (la que usan los chips). | La fuente (PSU) convierte AC de pared en DC de 12 V, 5 V y 3,3 V. | PSU, tensión, corriente y potencia |
+| Transistor | Interruptor electrónico sin partes móviles hecho con material semiconductor; abre o cierra el paso de corriente según una señal de control. | Los MOSFET del VRM y los miles de millones de la CPU son transistores. | MOSFET, VRM, CPU |
+| Bobina (inductor) | Componente (arrollamiento de cobre, a menudo con núcleo) que se opone a cambios bruscos de corriente y almacena energía en un campo magnético. | En el VRM ('choke') suaviza los pulsos del MOSFET junto al capacitor. | VRM, capacitor, PWM |
+| Capacitor | Componente que almacena energía eléctrica en un campo eléctrico y la libera rápido; filtra y estabiliza tensiones. | Por eso una fuente apagada aún conserva carga peligrosa un tiempo. | VRM, bobina (inductor), seguridad eléctrica y ESD |
+| PWM | Modulación por ancho de pulso: técnica para controlar energía encendiendo y apagando un interruptor a alta frecuencia y variando el tiempo en 'on'. | El controlador PWM del VRM regula el voltaje que recibe la CPU. | VRM, MOSFET |
+| Seguridad eléctrica y ESD | Buenas prácticas al manipular hardware: riesgo de descarga eléctrica (capacitores de la PSU) y de descarga electrostática (ESD, electricidad estática del cuerpo) que daña chips. | Desconectar de la red, esperar descarga, usar pulsera antiestática o tocar masa metálica. | PSU, capacitor |
+| Ethernet | Familia de tecnologías y estándares (IEEE 802.3) para redes cableadas locales: define tramas, direcciones MAC y señales sobre cobre o fibra. | Ethernet sobre par trenzado RJ45 a 1, 2,5 o 10 Gbps. | NIC, trama (frame), dirección MAC, par trenzado |
+| Wi-Fi | Nombre comercial de redes inalámbricas locales basadas en estándares IEEE 802.11; transmiten por radio en bandas de 2,4, 5 y 6 GHz. | Una NIC Wi-Fi usa módulo de radio y antenas en vez de cable. | NIC, access point (AP), PHY |
+| Dirección MAC | Identificador físico de 48 bits asignado a una interfaz de red (NIC) para identificarla dentro de una red local (Capa 2). | La trama lleva MAC de origen y MAC de destino. | NIC, trama (frame), ethernet |
+| Trama (frame) | Unidad de datos de la capa de enlace (L2): encapsula un paquete agregando cabecera con MAC de origen/destino, tipo de protocolo y CRC. | La NIC arma la trama al enviar y la verifica al recibir. | dirección MAC, CRC, NIC |
+| PHY | Capa física o transceptor PHY (*Physical Layer*): circuito que convierte los bits digitales de la NIC en señales físicas del medio (voltajes, luz u ondas de radio) y viceversa. | En la NIC trabaja junto al controlador MAC: uno arma la trama, el otro genera la señal. | NIC, fibra óptica, ethernet |
+| CRC | Código de redundancia cíclica (*Cyclic Redundancy Check*): valor matemático incluido al final de la trama que permite detectar si los bits llegaron alterados. | Si el CRC calculado no coincide, la NIC descarta la trama dañada. | trama (frame), NIC |
+| DMA | Acceso directo a memoria (*Direct Memory Access*): mecanismo por el que un dispositivo como la NIC escribe o lee datos en la RAM sin que la CPU copie byte por byte. | La NIC deja el paquete en RAM y recién ahí interrumpe al SO. | NIC, interrupción (IRQ), driver (controlador) |
+| Interrupción (IRQ) | Señal por la que un dispositivo de hardware avisa al procesador/SO que necesita atención (por ejemplo, llegó un paquete de red). | Las NIC modernas agrupan avisos con *interrupt moderation* para no saturar la CPU. | NIC, driver (controlador), DMA |
+| Driver de red / controlador MAC | El driver de red es el software del SO que habla con la NIC; el controlador MAC es la lógica hardware de la NIC que arma/lee tramas y decide a qué MAC responden. | El driver entrega paquetes a la NIC y recoge los que despiertan por interrupción. | driver (controlador), NIC, dirección MAC |
+| Modo promiscuo | Modo de configuración de una NIC en el que entrega al sistema todas las tramas que escucha en la red, no solo las dirigidas a su MAC. | Lo usan analizadores como Wireshark o `tcpdump` para diagnosticar. | NIC, dirección MAC |
+| Multicast / broadcast | Destinos de tráfico que no son un solo equipo: *broadcast* va a todos en la red local y *multicast* a un grupo suscripto. | Una NIC recibe lo de su MAC, lo broadcast y el multicast al que está suscrita (salvo modo promiscuo). | dirección MAC, modo promiscuo, switch |
+| Par trenzado | Cable de cobre formado por pares de hilos retorcidos entre sí para reducir interferencia electromagnética; lleva conector RJ45 en Ethernet. | Categorías Cat5e, Cat6, Cat6A; sin blindaje (UTP) o con blindaje (STP). | RJ45, ethernet, magnetics |
+| Magnetics (transformador RJ45) | Transformador magnético de aislamiento en la interfaz RJ45 que separa eléctricamente la NIC del cable, protege contra sobretensiones y acopla la señal. | Componente clave entre el PHY y el puerto RJ45 en cobre. | NIC, PHY, par trenzado |
+| Fibra óptica | Medio físico que transmite datos como pulsos de luz por un núcleo de vidrio o plástico; inmune a interferencia electromagnética y de gran alcance/velocidad. | Se conecta mediante transceivers ópticos en puertos SFP/SFP+. | SFP/SFP+, PHY, ethernet |
+| DAC / AOC | Cables de alta velocidad pre-terminados para SFP/QSFP: DAC (cobre pasivo/activo) para distancias muy cortas en rack; AOC (fibra activa) para algo más de distancia. | Conectar dos switches ToR o un servidor a un switch del mismo rack. | SFP/SFP+, rack, fibra óptica |
+| Redfish | Estándar moderno de gestión remota de servidores sobre HTTPS/REST que complementa o reemplaza interfaces IPMI tradicionales. | Permite consultar sensores, estado y administrar el servidor remotamente. | BMC / IPMI, servidor |
