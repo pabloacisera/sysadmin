@@ -34,7 +34,7 @@ __Guias__:
 - [Conceptos fundamentales de GLPI](./docs/glpi/conceptos-fundamentales.md)
 - [Red, puertos y DNS en Nextcloud (Snap)](./docs/guides/guia-nextcloud.md)
 - [Instalación y ejecución de QEMU/KVM](./docs/guides/config-exec-qemu.md)
-- [Implementar macvtap en QEMU/KVM (borrador consolidado)](./docs/guides/implementar-macvtap-qemu.md)
+- [Implementar macvtap en QEMU/KVM](./docs/guides/implementar-macvtap-qemu.md)
 - [Instalación y configuración de Samba](./docs/guides/instalacion-samba.md)
 - [Guía de instalación y ejecución de Tailscale](./docs/guides/guia-tailscale.md)
 - [Guía completa de ssh-keygen](./docs/guides/guia-ssh-keygen.md)
