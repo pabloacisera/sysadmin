@@ -101,4 +101,4 @@ Todos los comandos se ejecutan en **CMD como Administrador**.
 - **`TermService` `RUNNING` pero inactivo:** `net stop` no responde; es necesario liberar el PID con `taskkill /F` y reiniciar.
 - **`SessionEnv`/`UmRdpService` en `STOPPED` (1077):** no arrancan mientras `TermService` esté colgado; intentar `net start` antes de liberar `TermService` suele fallar.
 - **`ERROR_FILE_NOT_FOUND` en `Remote Desktop` / falta `TSSecKeySet1`:** consecuencia del ciclo de inicio incompleto; se resuelve eliminando el certificado roto y reiniciando para que Windows lo regenere con clave privada.
-- **RDP nunca expuesto directamente a Internet:** mantener el acceso dentro de Tailscale o una red privada, con TLS/NLA habilitados (ver [Rutina de operación](../../docs/sistemas.md)).
+- **RDP nunca expuesto directamente a Internet:** mantener el acceso dentro de Tailscale o una red privada, con TLS/NLA habilitados (ver [Rutina de operación](../../docs/modulo1/06-sistemas-operativos.md#rutina-de-operación)).

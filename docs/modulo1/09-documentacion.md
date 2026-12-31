@@ -1,4 +1,13 @@
-## Documentación
+# Documentación
+
+## Metadatos
+* **Módulo:** 1 (Fundamentos, hardware, sistemas y operación)
+* **Lección:** 09 de 09
+* **Relacionados:** [Glosario](../glosario.md#términos), [08 · ITSM, ITIL y Gestión de Tickets](./08-itsm-itil-y-tickets.md), [Índice de flujos de trazabilidad](../../flow/README.md)
+
+> **Navegación del módulo:** ← [08 · ITSM, ITIL y Gestión de Tickets](./08-itsm-itil-y-tickets.md) · [Índice del módulo](./README.md)
+
+> **Contexto previo:** Esta estructura documental se apoya en los conceptos de [ITSM, ITIL y Gestión de Tickets](./08-itsm-itil-y-tickets.md) (clasificación de tickets, ciclo de vida, SLA y flujo de trabajo). Léelo primero si aún no lo viste.
 
 En materia de documentación debemos diferenciar la documentación operativa, de la que usaremos para explicar o comprender la utilidad de una herramienta, una infraestructura, o una configuración.
 
@@ -8,11 +17,11 @@ Explicaciones, conceptos, esquemas, diagramas van a la carpeta `/docs`, document
 
 ---
 
-### Parte I: Documentación Operativa (`/ops`)
+## Parte I: Documentación Operativa (`/ops`)
 
 Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta a fallos y trazabilidad de cambios.
 
-#### 1. Bitácora (`shift log` o log de turno) — `/ops/shift-logs`
+### 1. Bitácora (`shift log` o log de turno) — `/ops/shift-logs`
 
 * **Concepto:** Es un registro cronológico de eventos, novedades, tareas realizadas y pendientes durante un turno o jornada.
 * **Objetivo y función:** Garantizar la continuidad operativa entre turnos (traspaso de guardia) evitando pérdida de contexto sobre el estado real de la infraestructura.
@@ -40,7 +49,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 
 ---
 
-#### 2. Runbook (Guía de ejecución operativa) — `/ops/runbooks`
+### 2. Runbook (Guía de ejecución operativa) — `/ops/runbooks`
 
 * **Concepto:** Procedimiento paso a paso, accionable y verificable para ejecutar una tarea específica o responder a una alerta o falla conocida.
 * **Objetivo y función:** Permite que cualquier administrador (incluso bajo presión o sin conocer a fondo el sistema) ejecute acciones críticas de forma segura, estandarizada y sin improvisar.
@@ -84,7 +93,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 
 ---
 
-#### 3. Post-Mortem (Informe de Incidente / RCA) — `/ops/incidents`
+### 3. Post-Mortem (Informe de Incidente / RCA) — `/ops/incidents`
 
 * **Concepto:** Análisis técnico retrospectivo y sin culpas (*blameless*) que documenta qué ocurrió durante una caída o degradación grave, por qué sucedió y cómo evitar que se repita.
 * **Objetivo y función:** Transformar las fallas en mejoras estructurales de la infraestructura y los procesos, identificando la causa raíz (*Root Cause Analysis*).
@@ -115,7 +124,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 
 ---
 
-#### 4. SOP (Procedimiento Operativo Estándar) — `/ops/sops`
+### 4. SOP (Procedimiento Operativo Estándar) — `/ops/sops`
 
 * **Concepto:** Instructivo formal y recurrente para tareas administrativas planificadas (altas/bajas de usuarios, backups, rotación de certificados, provisión de servidores).
 * **Objetivo y función:** Asegurar cumplimiento normativo, auditoría y calidad uniforme en operaciones rutinarias que no responden a emergencias.
@@ -144,7 +153,7 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 
 ---
 
-#### 5. RFC / Registro de Cambio (Change Management) — `/ops/changes`
+### 5. RFC / Registro de Cambio (Change Management) — `/ops/changes`
 
 * **Concepto:** Documento de planificación y aprobación previa antes de aplicar modificaciones de riesgo en producción (migraciones, actualizaciones mayores, cambios de red).
 * **Objetivo y función:** Evaluar riesgos, coordinar ventanas de mantenimiento y garantizar que exista un plan de vuelta atrás aprobado antes de tocar producción.
@@ -173,11 +182,11 @@ Son documentos vivos, accionables y orientados a la ejecución diaria, respuesta
 
 ---
 
-### Parte II: Documentación de Arquitectura y Conocimiento (`/docs`)
+## Parte II: Documentación de Arquitectura y Conocimiento (`/docs`)
 
 Son documentos conceptuales, estructurales y de referencia que explican cómo está construida la plataforma y por qué se tomaron ciertas decisiones.
 
-#### 6. Documentación de Arquitectura e Infraestructura — `/docs/architecture`
+### 6. Documentación de Arquitectura e Infraestructura — `/docs/architecture`
 
 * **Concepto:** Visión global de los componentes del sistema, topología de red, flujos de datos y dependencias entre servicios.
 * **Objetivo y función:** Permitir que cualquier ingeniero comprenda el mapa completo del sistema sin tener que leer archivos de configuración línea por línea.
@@ -203,7 +212,7 @@ Son documentos conceptuales, estructurales y de referencia que explican cómo es
 
 ---
 
-#### 7. ADR (Architecture Decision Record) — `/docs/adr`
+### 7. ADR (Architecture Decision Record) — `/docs/adr`
 
 * **Concepto:** Registro breve e inmutable que documenta una decisión técnica importante, el contexto en el que se tomó, las alternativas evaluadas y sus consecuencias.
 * **Objetivo y función:** Evitar el *"¿por qué configuraron esto así?"* meses después y prevenir que se vuelvan a debatir decisiones ya resueltas.
@@ -231,7 +240,7 @@ Son documentos conceptuales, estructurales y de referencia que explican cómo es
 
 ---
 
-#### 8. Guías de Herramientas y Configuración (How-To / Reference) — `/docs/guides`
+### 8. Guías de Herramientas y Configuración (How-To / Reference) — `/docs/guides`
 
 * **Concepto:** Manuales internos que explican cómo está configurada una herramienta específica en la organización, ubicación de archivos clave, variables de entorno y convenciones propias.
 * **Objetivo y función:** Acelerar el *onboarding* de nuevos administradores y servir como referencia rápida de rutas y parámetros personalizados.
@@ -255,9 +264,9 @@ Son documentos conceptuales, estructurales y de referencia que explican cómo es
 
 ---
 
-### Notas de Cierre y Siguientes Pasos
+## Notas de Cierre y Siguientes Pasos
 
-#### Diferencia clave: SOP vs. Runbook
+### Diferencia clave: SOP vs. Runbook
 
 Aunque ambos son procedimientos documentados dentro de `/ops`, cumplen funciones distintas según el momento y la naturaleza de la tarea:
 
@@ -270,13 +279,13 @@ Aunque ambos son procedimientos documentados dentro de `/ops`, cumplen funciones
 
 ---
 
-### Parte III: Flujos Operativos Dinámicos y Trazabilidad Documental
+## Parte III: Flujos Operativos Dinámicos y Trazabilidad Documental
 
 Un error común al estudiar documentación de infraestructura es pensar que existe una única secuencia rígida y lineal (por ejemplo, *"primero se escribe una Guía, después un SOP y por último un Runbook"*). **En la operación real esto no funciona así:** los flujos documentales son **dinámicos** y su punto de entrada, orden y combinación cambian según el desencadenante (*trigger*) que origina el trabajo.
 
 > **Principio clave:** No memorices un orden fijo. El **desencadenante** define por qué documento empieza el flujo, la **necesidad operativa** define qué documentos lo siguen, y cada caso puede generar combinaciones distintas.
 
-#### 1. Secuencia vs. Referencia vs. Guía (la regla para no confundirse)
+### 1. Secuencia vs. Referencia vs. Guía (la regla para no confundirse)
 
 Antes de recorrer las carpetas del repositorio —o de crear tu propia documentación—, tenés que distinguir tres conceptos que cumplen roles distintos:
 
@@ -288,7 +297,7 @@ Antes de recorrer las carpetas del repositorio —o de crear tu propia documenta
 
 > **Regla de oro (concreto vs. genérico):** `Anterior` y `Siguiente` solo conectan eslabones **del mismo caso concreto**. Una guía genérica (`docs/guides/`) o herramienta (`tools/`) se cita desde el documento concreto en **`Relacionados`**, pero nunca lleva `Siguiente` apuntando a un incidente o instalación puntual (porque sirve para muchos casos futuros).
 
-#### 2. Cómo cambian los flujos según el desencadenante (combinaciones abiertas)
+### 2. Cómo cambian los flujos según el desencadenante (combinaciones abiertas)
 
 No existe una lista cerrada de caminos: las piezas (`Ticket`, `Runbook`, `Post-Mortem`, `SOP`, `Guía`, `Bitácora`) se combinan según qué disparó el trabajo. Por ejemplo:
 
@@ -297,31 +306,31 @@ No existe una lista cerrada de caminos: las piezas (`Ticket`, `Runbook`, `Post-M
 * **Si el desencadenante es una decisión administrativa:** `SOP` *(política/estándar definido)* → `Guía` *(manual para que el equipo aprenda a aplicarlo)* → `Bitácora` *(registro de entrada en vigencia).*
 * **Si el desencadenante es una solicitud planificada (`#REQ`):** `Ticket (#REQ)` → `SOP` → `Bitácora`.
 
-#### 3. Ejemplos reales ya presentes en este repositorio
+### 3. Ejemplos reales ya presentes en este repositorio
 
 Los siguientes 5 casos no son "los únicos 5 flujos posibles", sino **ejemplos reales de cómo se aplicó este criterio dinámico** en las carpetas del repo:
 
 1. **Flujo Reactivo (Audio Realtek ALC887):**
    * *Desencadenante:* falla de audio tras arranque en frío (`#INC`).
-   * *Secuencia real:* [INC-012](../ops/tickets/pendients/INC-012.md) → [INC-2026-12](../ops/incidents/inc-2026-12-audio-alc887.md) → [RB-002](../ops/runbooks/RB-002-audio-realtek-alc887.md) → [Bitácora 2026-12-12](../ops/shift-logs/2026-12-12.md).
-   * *Referencia relacionada:* se añadió una advertencia en [audio-troubleshooting.md](./guides/audio-troubleshooting.md) (`Relacionados`) para evitar el uso de `speaker-test` con PulseAudio.
+   * *Secuencia real:* [INC-012](../../ops/tickets/pendients/INC-012.md) → [INC-2026-12](../../ops/incidents/inc-2026-12-audio-alc887.md) → [RB-002](../../ops/runbooks/RB-002-audio-realtek-alc887.md) → [Bitácora 2026-12-12](../../ops/shift-logs/2026-12-12.md).
+   * *Referencia relacionada:* se añadió una advertencia en [audio-troubleshooting.md](../guides/audio-troubleshooting.md) (`Relacionados`) para evitar el uso de `speaker-test` con PulseAudio.
 
 2. **Flujo Exploratorio / De lo táctico al estándar (Input Leap):**
    * *Desencadenante:* necesidad práctica de instalar Input Leap manualmente desde tarball y luego convertirlo en servicio estándar.
-   * *Secuencia real:* [RB-004](../ops/runbooks/RB-004-instalacion-input-leap-tarball.md) → [SOP-003](../ops/sop/SOP-003-despliegue-servicio-user.md) (servidor) → cliente según SO: [SOP-004](../ops/sop/SOP-004-cliente-input-leap-windows.md) (Windows) / [SOP-007](../ops/sop/SOP-007-cliente-input-leap-linux.md) (Linux) → [Bitácora 2026-12-13](../ops/shift-logs/2026-12-13.md).
-   * *Referencia relacionada:* `RB-004` cita en `Relacionados` a la guía genérica [software-installation.md](./guides/software-installation.md); el flujo completo está trazado en [flow/input-leap-deployment.md](../flow/input-leap-deployment.md).
+   * *Secuencia real:* [RB-004](../../ops/runbooks/RB-004-instalacion-input-leap-tarball.md) → [SOP-003](../../ops/sop/SOP-003-despliegue-servicio-user.md) (servidor) → cliente según SO: [SOP-004](../../ops/sop/SOP-004-cliente-input-leap-windows.md) (Windows) / [SOP-007](../../ops/sop/SOP-007-cliente-input-leap-linux.md) (Linux) → [Bitácora 2026-12-13](../../ops/shift-logs/2026-12-13.md).
+   * *Referencia relacionada:* `RB-004` cita en `Relacionados` a la guía genérica [software-installation.md](../guides/software-installation.md); el flujo completo está trazado en [flow/input-leap-deployment.md](../../flow/input-leap-deployment.md).
 
 3. **Flujo Diseño → Estandarización (VSCodium Web / `systemd`):**
    * *Desencadenante:* estandarizar como SOP reutilizable el servicio `systemd` diseñado dentro de una guía de arquitectura.
-   * *Secuencia / origen:* [SOP-002](../ops/sop/SOP-002-despliegue-servicio-root.md) toma como referencia de diseño [self-hosting-web-services.md](./guides/self-hosting-web-services.md) y convive como estándar hermano con [SOP-003](../ops/sop/SOP-003-despliegue-servicio-user.md).
+   * *Secuencia / origen:* [SOP-002](../../ops/sop/SOP-002-despliegue-servicio-root.md) toma como referencia de diseño [self-hosting-web-services.md](../guides/self-hosting-web-services.md) y convive como estándar hermano con [SOP-003](../../ops/sop/SOP-003-despliegue-servicio-user.md).
 
 4. **Flujo Bifurcado por contexto (SystemRescue):**
    * *Desencadenante:* una misma herramienta (`tools/`) atiende dos realidades distintas según el tipo de ticket.
-   * *Flujos independientes:* [SOP-001](../ops/sop/SOP-001-backup-pre-mantenimiento.md) (si es `#REQ` planificado) y [RB-003](../ops/runbooks/RB-003-rescate-datos-fallo-sistema.md) (si es `#INC` de emergencia). Ambos citan a [tools/system-rescue.md](../tools/system-rescue.md) en `Relacionados`.
+   * *Flujos independientes:* [SOP-001](../../ops/sop/SOP-001-backup-pre-mantenimiento.md) (si es `#REQ` planificado) y [RB-003](../../ops/runbooks/RB-003-rescate-datos-fallo-sistema.md) (si es `#INC` de emergencia). Ambos citan a [tools/system-rescue.md](../../tools/system-rescue.md) en `Relacionados`.
 
 5. **Flujo Referencia técnica → Estandarización (Bliss OS / GRUB):**
    * *Desencadenante:* convertir en procedimiento estándar el despliegue *Frugal Install* de Bliss OS documentado primero como guía de referencia.
-   * *Secuencia / origen:* [SOP-005](../ops/sop/SOP-005-despliegue-bliss-os-grub.md) estandariza el método descrito en [bliss-os-x86-deployment.md](./guides/bliss-os-x86-deployment.md); la guía genérica solo cita al SOP en `Relacionados` y no lleva `Siguiente`.
+   * *Secuencia / origen:* [SOP-005](../../ops/sop/SOP-005-despliegue-bliss-os-grub.md) estandariza el método descrito en [bliss-os-x86-deployment.md](../guides/bliss-os-x86-deployment.md); la guía genérica solo cita al SOP en `Relacionados` y no lleva `Siguiente`.
 
 ```mermaid
 flowchart LR
@@ -332,7 +341,7 @@ flowchart LR
     TOOL -.->|"ref. en #INC"| RB_D["Runbook"]
 ```
 
-#### 4. Cómo diseñar y enlazar tu propio flujo (Método en 4 pasos)
+### 4. Cómo diseñar y enlazar tu propio flujo (Método en 4 pasos)
 
 Cuando tengas que documentar un caso nuevo o conectar dos o más documentos existentes en distintas áreas (`docs/`, `tools/`, `ops/`), seguí este orden para no improvisar ni romper la trazabilidad:
 
@@ -345,7 +354,7 @@ Cuando tengas que documentar un caso nuevo o conectar dos o más documentos exis
 
 De esta manera, sin importar por qué documento entre un administrador o estudiante, siempre puede interpretar el flujo completo hacia atrás (entender el *porqué*) y hacia adelante (saber *qué sigue*).
 
-#### 5. En la industria real: qué es universal y qué es *Docs-as-Code*
+### 5. En la industria real: qué es universal y qué es *Docs-as-Code*
 
 Todo lo anterior refleja la práctica real de equipos SysAdmin, SRE e ITIL, aunque conviene conocer cómo cambian los nombres y herramientas según la empresa:
 
@@ -353,4 +362,6 @@ Todo lo anterior refleja la práctica real de equipos SysAdmin, SRE e ITIL, aunq
 * **Variaciones de vocabulario:** muchas empresas llaman **Knowledge Base (KB / Wiki)** a lo que acá guardamos en `docs/guides/` y `tools/`, llaman **Playbook** al Runbook (o usan *Runbook* y *SOP* de forma similar), y **Shift Handoff** a la bitácora.
 * **Cómo se vincula en empresas vs. este repo:** en organizaciones con herramientas como Jira + Confluence, ServiceNow o GLPI, el propio software enlaza `INC` ↔ `PRB` ↔ `CHG` ↔ artículos de KB. Cuando se trabaja con documentación pura en Git + Markdown (**Docs-as-Code**, muy común en equipos DevOps/SRE y laboratorios), no existe ese motor detrás: por eso usamos los campos `Anterior`, `Siguiente` y `Relacionados` en `## Metadatos` para mantener exactamente la misma trazabilidad.
 
-> **Contexto previo:** Esta estructura documental se apoya en los conceptos de [ITSM, ITIL y Gestión de Tickets](./itsm.md) (clasificación de tickets, ciclo de vida, SLA y flujo de trabajo). Léelo primero si aún no lo viste.
+---
+
+**Navegación:** [← 08 · ITSM, ITIL y Gestión de Tickets](./08-itsm-itil-y-tickets.md) · [Índice del módulo](./README.md) · [Continuar con la ruta de redes](../network/guide.md)

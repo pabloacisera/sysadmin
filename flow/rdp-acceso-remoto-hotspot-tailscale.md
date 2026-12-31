@@ -10,7 +10,7 @@
   1. [Herramienta: xrdp](../tools/xrdp.md) y [Herramienta: FreeRDP](../tools/freerdp.md) — identificar servidor vs. cliente según el sentido de la conexión
   2. [Herramienta: Tailscale](../tools/tailscale.md) y [Guía: Instalación y ejecución de Tailscale](../docs/guides/guia-tailscale.md) — preparar la red privada para la Etapa 2
   3. [Guía: Acceso remoto RDP entre Linux y Windows (LAN y Tailscale)](../docs/guides/acceso-remoto-rdp-linux-windows.md) — ejecución de la Etapa 1 (hotspot) y la Etapa 2 (Tailscale), validación y seguridad
-- **Documentación relacionada:** [Rutina de operación (acceso remoto / firewall)](../docs/sistemas.md), [Glosario](../docs/glosario.md)
+- **Documentación relacionada:** [Rutina de operación (acceso remoto / firewall)](../docs/modulo1/06-sistemas-operativos.md#rutina-de-operación), [Glosario](../docs/glosario.md)
 
 ## Flujo dinámico (paso → evidencia)
 
@@ -23,7 +23,7 @@
 4. **Etapa 2: repetir las mismas conexiones RDP** — `mstsc` y `xfreerdp3` apuntando a las IPs de Tailscale, sin abrir puertos en el hotspot/router.  
    *Evidencia:* [Guía, Etapa 2](../docs/guides/acceso-remoto-rdp-linux-windows.md#etapa-2-repetir-el-mismo-ejercicio-sobre-tailscale).
 5. **Asegurar y validar** — restringir el puerto 3389 a `tailscale0`, revisar ACLs, comprobar `systemctl status xrdp`, `tailscale status` e inicio de sesión real en ambos sentidos.  
-   *Evidencia:* [Guía, Seguridad y validación](../docs/guides/acceso-remoto-rdp-linux-windows.md#seguridad-y-validación), [Rutina de operación](../docs/sistemas.md).
+   *Evidencia:* [Guía, Seguridad y validación](../docs/guides/acceso-remoto-rdp-linux-windows.md#seguridad-y-validación), [Rutina de operación](../docs/modulo1/06-sistemas-operativos.md#rutina-de-operación).
 
 ## Diagrama
 
@@ -34,7 +34,7 @@ flowchart LR
   TS["tools/tailscale.md"] --> GT["docs/guides/guia-tailscale.md<br/>Tailnet"]
   GT --> G
   G --> V["Validación + seguridad<br/>3389 solo en tailscale0"]
-  G -. contexto .-> S["docs/sistemas.md<br/>RDP nunca expuesto a Internet"]
+  G -. contexto .-> S["docs/modulo1/06-sistemas-operativos.md<br/>RDP nunca expuesto a Internet"]
   G -. contexto .-> GL["docs/glosario.md<br/>RDP, xrdp, FreeRDP, MagicDNS"]
 ```
 

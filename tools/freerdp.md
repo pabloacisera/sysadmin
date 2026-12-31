@@ -26,6 +26,6 @@ xfreerdp3 /u:usuario /v:IP_DEL_EQUIPO /size:1280x800
 
 ## Seguridad
 
-No conectar a equipos con RDP expuesto directamente a Internet; usar una red privada como [Tailscale](./tailscale.md) y credenciales fuertes (ver [Rutina de operación](../docs/sistemas.md)).
+No conectar a equipos con RDP expuesto directamente a Internet; usar una red privada como [Tailscale](./tailscale.md) y credenciales fuertes (ver [Rutina de operación](../docs/modulo1/06-sistemas-operativos.md#rutina-de-operación)).
 
 **Siguiente lectura:** [Acceso remoto RDP entre Linux y Windows (LAN y Tailscale)](../docs/guides/acceso-remoto-rdp-linux-windows.md)

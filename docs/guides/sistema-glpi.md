@@ -2,7 +2,7 @@
 
 ## Metadatos
 * **Categoría:** `docs/guides/` · ITSM / GLPI
-* **Relacionados:** [Herramienta: GLPI](../../tools/glpi.md), [Conceptos fundamentales de GLPI](../glpi/conceptos-fundamentales.md), [Despliegue de GLPI con Docker Compose](./despliegue_de_glpi_con_docker_compose.md), [ITSM, ITIL y Gestión de Tickets](../itsm.md)
+* **Relacionados:** [Herramienta: GLPI](../../tools/glpi.md), [Conceptos fundamentales de GLPI](../glpi/conceptos-fundamentales.md), [Despliegue de GLPI con Docker Compose](./despliegue-de-glpi-con-docker-compose.md), [ITSM, ITIL y Gestión de Tickets](../modulo1/08-itsm-itil-y-tickets.md)
 
 ---
 

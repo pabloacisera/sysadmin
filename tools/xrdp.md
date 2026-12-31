@@ -21,7 +21,7 @@ Escucha por defecto en el **puerto TCP 3389** y crea una sesión gráfica para c
 
 ## Seguridad
 
-- **Nunca exponer el puerto 3389 directamente a Internet** (ver [Rutina de operación](../docs/sistemas.md)); usar una VPN como Tailscale o restringir el firewall a la red conocida.
+- **Nunca exponer el puerto 3389 directamente a Internet** (ver [Rutina de operación](../docs/modulo1/06-sistemas-operativos.md#rutina-de-operación)); usar una VPN como Tailscale o restringir el firewall a la red conocida.
 - Iniciar sesión con usuarios sin privilegios de `root` y contraseñas fuertes.
 
 **Siguiente lectura:** [Acceso remoto RDP entre Linux y Windows (LAN y Tailscale)](../docs/guides/acceso-remoto-rdp-linux-windows.md)

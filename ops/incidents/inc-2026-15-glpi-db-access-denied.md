@@ -9,7 +9,7 @@
 - **Severidad:** Media (P3 — Entorno de despliegue)
 - **Anterior:** [INC-013](../tickets/pendients/INC-013.md)
 - **Siguiente:** [RB-005](../runbooks/RB-005-error-permisos-bd-glpi.md)
-- **Relacionados:** [Despliegue de GLPI con Docker Compose](../../docs/guides/despliegue_de_glpi_con_docker_compose.md), [ITSM](../../docs/itsm.md)
+- **Relacionados:** [Despliegue de GLPI con Docker Compose](../../docs/guides/despliegue-de-glpi-con-docker-compose.md), [ITSM](../../docs/modulo1/08-itsm-itil-y-tickets.md)
 
 ## Resumen ejecutivo
 Durante el aprovisionamiento inicial de GLPI (`diouxx/glpi:latest`) sobre MariaDB 10.11 (`glpi-db`), el asistente de instalación web falló en el Paso 3 con el mensaje `Access denied for user 'glpiuser'@'%' to database 'test0'`. El servicio quedó bloqueado en la pantalla de instalación hasta que se corrigió la selección de la base de datos existente en el asistente y se verificaron los permisos del usuario en MariaDB.
@@ -33,4 +33,4 @@ Al seleccionar en el Paso 3 del instalador web de GLPI la opción *"Crear una nu
 
 ## Plan de acción
 1. Documentar el procedimiento táctico de diagnóstico y resolución rápida en [RB-005](../runbooks/RB-005-error-permisos-bd-glpi.md) (Responsable: Pablo — Completado: 2026-12-15).
-2. Actualizar la referencia de despliegue en [despliegue_de_glpi_con_docker_compose.md](../../docs/guides/despliegue_de_glpi_con_docker_compose.md) aclarando que en el Paso 3 debe elegirse la base existente `${MYSQL_DATABASE}` y nunca crear una nueva con `glpiuser` (Responsable: Pablo — Fecha límite: 2026-12-16).
+2. Actualizar la referencia de despliegue en [despliegue-de-glpi-con-docker-compose.md](../../docs/guides/despliegue-de-glpi-con-docker-compose.md) aclarando que en el Paso 3 debe elegirse la base existente `${MYSQL_DATABASE}` y nunca crear una nueva con `glpiuser` (Responsable: Pablo — Fecha límite: 2026-12-16).

@@ -1,12 +1,19 @@
 # ITSM, ITIL y Gestión de Tickets
 
+## Metadatos
+* **Módulo:** 1 (Fundamentos, hardware, sistemas y operación)
+* **Lección:** 08 de 09
+* **Relacionados:** [Glosario](../glosario.md#términos), herramienta [GLPI](../../tools/glpi.md), guía [Despliegue de GLPI](../guides/despliegue-de-glpi-con-docker-compose.md), siguiente [09 · Documentación](./09-documentacion.md)
+
+> **Navegación del módulo:** ← [07 · Instalación y arranque](./07-instalacion-y-arranque.md) · [Índice del módulo](./README.md) · [09 · Documentación](./09-documentacion.md) →
+
 **ITSM (IT Service Management):** Significa *Gestión de Servicios de Tecnologías de la Información*. Es la disciplina y el conjunto de prácticas que definen cómo un equipo de sistemas diseña, entrega, administra y da soporte a los servicios de TI que usan los clientes o empleados.
 
 **ITIL (Information Technology Infrastructure Library):** Es el marco de referencia (*framework*) de buenas prácticas más utilizado en el mundo para aplicar ITSM. No es un software ni una ley estricta, sino una guía operativa para poner orden en la infraestructura.
 
 ---
 
-### ¿Para qué sirve ITIL en el día a día de un SysAdmin?
+## ¿Para qué sirve ITIL en el día a día de un SysAdmin?
 
 * **Estandarizar procesos:** Evita que cada administrador resuelva fallas "a su manera", creando flujos claros y repetibles.
 * **Reducir interrupciones:** Permite detectar fallas recurrentes y atacar su causa raíz en lugar de aplicar parches temporales.
@@ -15,7 +22,7 @@
 
 ---
 
-### 1. Sistemas de tickets
+## 1. Sistemas de tickets
 
 **Concepto:**
 
@@ -55,7 +62,7 @@ En el funcionamiento básico participan 3 roles:
 
 ---
 
-### 2. Clasificación de Tickets (Los 4 Pilares)
+## 2. Clasificación de Tickets (Los 4 Pilares)
 
 En ITSM no se mezclan las emergencias con los pedidos rutinarios. Todo ticket debe clasificarse en una de estas cuatro categorías y conectarse con nuestra documentación operativa (`/ops`):
 
@@ -66,18 +73,18 @@ En ITSM no se mezclan las emergencias con los pedidos rutinarios. Todo ticket de
 | **Solicitud de Servicio** | `REQ` | Pedido rutinario, planificado y preaprobado por parte de un usuario o equipo. | Alta de un nuevo subdominio con SSL, creación de usuario SSH o entrega de credenciales. | Se ejecuta siguiendo un **SOP** (`/ops/sops`) paso a paso. |
 | **Cambio** | `CHG` | Modificación planificada de riesgo sobre sistemas o infraestructura en producción. | Actualización mayor de PostgreSQL 15 a PostgreSQL 17 o migración de servidor. | Exige aprobar un **RFC / Registro de Cambio** (`/ops/changes`) con plan de *rollback*. |
 
-> **Nota sobre flujos dinámicos:** Esta tabla resume qué documento suele corresponder a cada pilar, pero en ITIL real los pilares **se encadenan según el caso**: por ejemplo, un `INC` repetitivo puede escalar a un `PRB` (Post-Mortem), derivar en un nuevo `SOP` o `CHG` preventivo y quedar registrado en la bitácora (como en [`INC-012`](../ops/tickets/pendients/INC-012.md)). En herramientas como Jira, ServiceNow o GLPI esos enlaces se crean en la propia plataforma; en este repositorio (*Docs-as-Code*) se trazan en el bloque `## Metadatos` como se explica en [Documentación — Parte III](./documentation.md#parte-iii-flujos-operativos-dinámicos-y-trazabilidad-documental).
+> **Nota sobre flujos dinámicos:** Esta tabla resume qué documento suele corresponder a cada pilar, pero en ITIL real los pilares **se encadenan según el caso**: por ejemplo, un `INC` repetitivo puede escalar a un `PRB` (Post-Mortem), derivar en un nuevo `SOP` o `CHG` preventivo y quedar registrado en la bitácora (como en [`INC-012`](../../ops/tickets/pendients/INC-012.md)). En herramientas como Jira, ServiceNow o GLPI esos enlaces se crean en la propia plataforma; en este repositorio (*Docs-as-Code*) se trazan en el bloque `## Metadatos` como se explica en [Documentación — Parte III](./09-documentacion.md#parte-iii-flujos-operativos-dinámicos-y-trazabilidad-documental).
 
 ---
 
-### 3. Priorización: Matriz de Impacto vs. Urgencia
+## 3. Priorización: Matriz de Impacto vs. Urgencia
 
 Un SysAdmin no atiende tickets por orden de llegada (FIFO), sino evaluando dos variables:
 
 * **Impacto:** ¿A cuántos usuarios, clientes o servicios críticos afecta el problema? (Bajo, Medio, Alto).
 * **Urgencia:** ¿Qué tan rápido necesita el negocio una solución antes de sufrir pérdidas graves? (Baja, Media, Alta).
 
-#### Matriz de Prioridad Resultante
+### Matriz de Prioridad Resultante
 
 | | **Urgencia Alta** (Detiene operación) | **Urgencia Media** (Existe solución temporal) | **Urgencia Baja** (Puede esperar) |
 | :--- | :---: | :---: | :---: |
@@ -87,7 +94,7 @@ Un SysAdmin no atiende tickets por orden de llegada (FIFO), sino evaluando dos v
 
 ---
 
-### 4. Niveles de Severidad y SLA (Acuerdos de Nivel de Servicio)
+## 4. Niveles de Severidad y SLA (Acuerdos de Nivel de Servicio)
 
 El **SLA (*Service Level Agreement*)** es el compromiso de tiempo máximo para atender y resolver un ticket según su prioridad. Se mide con dos relojes distintos:
 
@@ -103,7 +110,7 @@ El **SLA (*Service Level Agreement*)** es el compromiso de tiempo máximo para a
 
 ---
 
-### 5. Ciclo de Vida de un Ticket
+## 5. Ciclo de Vida de un Ticket
 
 Todo ticket sigue un flujo de estados estandarizado desde su apertura hasta su cierre:
 
@@ -121,7 +128,7 @@ Todo ticket sigue un flujo de estados estandarizado desde su apertura hasta su c
 5. **Resuelto (`Resolved`):** El servicio fue restaurado o el requerimiento entregado. Se detiene el reloj de resolución del SLA.
 6. **Cerrado (`Closed`):** Se confirma estabilidad, se documenta la solución en la **Bitácora de Turno** (o se abre un **Post-Mortem** si fue un `P1`/`P2`) y se archiva el ticket.
 
-#### 5.1 Ejemplo práctico de extremo a extremo
+### 5.1 Ejemplo práctico de extremo a extremo
 
 * **Detección y Creación:** Un usuario reporta que no puede facturar porque el sistema ERP arroja un error de conexión. El sistema genera el ticket `INC-1042` con estado *Nuevo*.
 * **Triaje y Asignación de SLA:** El agente de Nivel 1 detecta que afecta a toda el área de ventas (Impacto Alto) y detiene la facturación (Urgencia Alta). Lo clasifica como Incidente – Prioridad P1 (SLA de resolución: 2 horas) y lo escala a Soporte Nivel 2 (Infraestructura).
@@ -131,7 +138,7 @@ Todo ticket sigue un flujo de estados estandarizado desde su apertura hasta su c
 
 ---
 
-### 6. Buenas Prácticas al Gestionar Tickets
+## 6. Buenas Prácticas al Gestionar Tickets
 
 * **Un ticket, un problema:** Nunca mezclar dos fallas distintas en el mismo ticket; dificulta medir tiempos y buscar soluciones históricas.
 * **Referencias cruzadas:** Siempre citar el ID del ticket (`#INC-402`, `#CHG-2026-19`) dentro de los commits de Git, las bitácoras de turno (`/ops/shift-logs`) y los Post-Mortem (`/ops/incidents`).
@@ -139,7 +146,7 @@ Todo ticket sigue un flujo de estados estandarizado desde su apertura hasta su c
 
 ---
 
-### 7. Herramientas Open Source de referencia
+## 7. Herramientas Open Source de referencia
 
 Para conectar los incidentes, runbooks y bitácoras con una trazabilidad real, se utilizan sistemas de gestión de tickets. Entre las principales opciones gratuitas o de código abierto (*self-hosted*) destacan:
 
@@ -149,13 +156,13 @@ Para conectar los incidentes, runbooks y bitácoras con una trazabilidad real, s
 * **Redmine:** Enfocado en gestión de proyectos y seguimiento de incidencias (*issues*), muy flexible para equipos técnicos.
 * **GitHub Issues / GitLab Issues:** Alternativa gratuita en la nube ideal si toda la documentación `/docs` y `/ops` ya vive en un repositorio Git, permitiendo enlazar tickets directamente con commits y archivos Markdown.
 
-### 8. Herramienta de Referencia ITSM: GLPI
+## 8. Herramienta de Referencia ITSM: GLPI
 
 Para llevar a la práctica los conceptos de ITIL y conectar los tickets con nuestra documentación operativa (`/ops`), utilizaremos **GLPI (*Gestionnaire Libre de Parc Informatique*)** como plataforma de referencia.
 
 *(Nota: Existen otras alternativas gratuitas u open source como **Zammad**, **osTicket**, **Redmine** o **GitHub/GitLab Issues**, pero se elige GLPI por ser la herramienta libre que implementa de forma más fiel y completa el estándar ITIL en un solo entorno)*.
 
-#### ¿Qué es GLPI y por qué se usa para aprender?
+### ¿Qué es GLPI y por qué se usa para aprender?
 
 Es una plataforma web de código abierto (licencia GNU GPL) y autoalojable (*self-hosted*) diseñada para gestionar tanto la mesa de ayuda (**Service Desk**) como el inventario de infraestructura (**ITAM / CMDB**).
 
@@ -166,7 +173,7 @@ Desde el punto de vista formativo, permite visualizar de manera concreta cómo s
 
 ---
 
-#### Mapeo entre ITIL, GLPI y nuestra Documentación
+### Mapeo entre ITIL, GLPI y nuestra Documentación
 
 | Concepto ITSM / ITIL | Módulo en GLPI | Función práctica en la herramienta | Vinculación con el Repo |
 | :--- | :--- | :--- | :--- |
@@ -179,7 +186,7 @@ Desde el punto de vista formativo, permite visualizar de manera concreta cómo s
 
 ---
 
-#### Arquitectura Técnica y Stack (Referencia)
+### Arquitectura Técnica y Stack (Referencia)
 
 GLPI es una aplicación web monolítica clásica, ideal para desplegar en servidores Linux (Ubuntu/Debian) detrás de un proxy inverso (Nginx o Apache):
 
@@ -190,7 +197,7 @@ GLPI es una aplicación web monolítica clásica, ideal para desplegar en servid
 
 ---
 
-#### Conceptos Clave de su Modelo Operativo
+### Conceptos Clave de su Modelo Operativo
 
 Antes de administrar la plataforma, conviene dominar cinco piezas estructurales propias de GLPI:
 
@@ -205,7 +212,7 @@ Antes de administrar la plataforma, conviene dominar cinco piezas estructurales 
 
 ---
 
-#### Rutas Críticas en un Despliegue Linux Estándar
+### Rutas Críticas en un Despliegue Linux Estándar
 
 Cuando GLPI se instala siguiendo buenas prácticas de seguridad en Linux (separando el código web de los archivos de configuración y datos), sus rutas de referencia son:
 
@@ -214,10 +221,14 @@ Cuando GLPI se instala siguiendo buenas prácticas de seguridad en Linux (separa
 * **Archivos adjuntos, sesiones y logs:** `/var/lib/glpi/` y `/var/log/glpi/` (`php-errors.log` y `sql-errors.log`).
 * **Tarea programada (Cron):** `/etc/cron.d/glpi` (ejecución cada 1 o 2 minutos bajo el usuario `www-data`).
 
-> **Referencia I:** El procedimiento completo para desplegar e inicializar la plataforma desde cero se detalla en la [guía de instalación](./guides/despliegue_de_glpi_con_docker_compose.md).
+> **Referencia I:** El procedimiento completo para desplegar e inicializar la plataforma desde cero se detalla en la [guía de instalación](../guides/despliegue-de-glpi-con-docker-compose.md).
 
-> **Referencia II:** [Documentación](./documentation.md) — cómo registrar la evidencia operativa y de conocimiento que generan estos procesos en `/ops` y `/docs`, y cómo trazarla en un flujo *Docs-as-Code*.
+> **Referencia II:** [Documentación](./09-documentacion.md) — cómo registrar la evidencia operativa y de conocimiento que generan estos procesos en `/ops` y `/docs`, y cómo trazarla en un flujo *Docs-as-Code*.
 
-> **Caso práctico / trazabilidad:** El flujo real de resolución de un error de permisos en MariaDB durante la instalación (ticket → RCA → runbook → bitácora) se documenta en [flow/glpi-db-access-denied.md](../flow/glpi-db-access-denied.md).
+> **Caso práctico / trazabilidad:** El flujo real de resolución de un error de permisos en MariaDB durante la instalación (ticket → RCA → runbook → bitácora) se documenta en [flow/glpi-db-access-denied.md](../../flow/glpi-db-access-denied.md).
 
-> **Siguiente lectura:** [Sobre GLPI](../tools/glpi.md)
+> **Siguiente lectura:** [Sobre GLPI](../../tools/glpi.md)
+
+---
+
+**Navegación:** [← 07 · Instalación y arranque](./07-instalacion-y-arranque.md) · [Índice del módulo](./README.md) · [09 · Documentación →](./09-documentacion.md)

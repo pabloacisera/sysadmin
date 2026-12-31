@@ -2,7 +2,7 @@
 
 ## Metadatos
 * **Categoría:** `docs/guides/` · Redes / Acceso remoto a escritorios
-* **Relacionados:** [Herramienta: xrdp](../../tools/xrdp.md), [Herramienta: FreeRDP](../../tools/freerdp.md), [Herramienta: Tailscale](../../tools/tailscale.md), [Guía: Instalación y ejecución de Tailscale](./guia-tailscale.md), [Rutina de operación](../sistemas.md)
+* **Relacionados:** [Herramienta: xrdp](../../tools/xrdp.md), [Herramienta: FreeRDP](../../tools/freerdp.md), [Herramienta: Tailscale](../../tools/tailscale.md), [Guía: Instalación y ejecución de Tailscale](./guia-tailscale.md), [Rutina de operación](../modulo1/06-sistemas-operativos.md#rutina-de-operación)
 
 ---
 
@@ -106,7 +106,7 @@ flowchart LR
 
 ## Seguridad y validación
 
-- **RDP nunca debe quedar expuesto directamente a Internet** (ver [Rutina de operación](../sistemas.md)). Con Tailscale, limitá el puerto 3389 a la interfaz de la VPN:
+- **RDP nunca debe quedar expuesto directamente a Internet** (ver [Rutina de operación](../modulo1/06-sistemas-operativos.md#rutina-de-operación)). Con Tailscale, limitá el puerto 3389 a la interfaz de la VPN:
 
   ```bash
   sudo ufw allow in on tailscale0 to any port 3389 proto tcp

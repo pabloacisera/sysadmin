@@ -11,7 +11,7 @@
   2. [INC-2026-15](../ops/incidents/inc-2026-15-glpi-db-access-denied.md) — post-mortem / RCA
   3. [RB-005](../ops/runbooks/RB-005-error-permisos-bd-glpi.md) — runbook de resolución
   4. [Shift-log 2026-12-15](../ops/shift-logs/2026-12-15.md) — cierre operativo del turno
-- **Documentación relacionada:** [Guía: Despliegue de GLPI con Docker Compose](../docs/guides/despliegue_de_glpi_con_docker_compose.md), [ITSM, ITIL y Gestión de Tickets](../docs/itsm.md)
+- **Documentación relacionada:** [Guía: Despliegue de GLPI con Docker Compose](../docs/guides/despliegue-de-glpi-con-docker-compose.md), [ITSM, ITIL y Gestión de Tickets](../docs/modulo1/08-itsm-itil-y-tickets.md)
 
 ## Resumen
 Durante la inicialización web de GLPI se intentó crear/usar una base distinta a la provisionada por MariaDB (`${MYSQL_DATABASE}`), pero el usuario `glpiuser` solo tiene privilegios sobre esa base. Se resolvió seleccionando la base existente en el asistente, se documentó la causa raíz y se dejó un runbook preventivo.
@@ -38,7 +38,7 @@ flowchart LR
   R --> L["Shift-log 2026-12-15<br/>Cierre de turno"]
 
   L -. relacionado .-> G["Guide: despliegue GLPI<br/>Docker Compose"]
-  L -. relacionado .-> D["docs/itsm.md<br/>GLPI como herramienta ITSM"]
+  L -. relacionado .-> D["docs/modulo1/08-itsm-itil-y-tickets.md<br/>GLPI como herramienta ITSM"]
   I -. relacionado .-> G
   R -. relacionado .-> G
 ```
