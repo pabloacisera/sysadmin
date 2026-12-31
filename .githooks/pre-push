@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Hook pre-push: bloquea el push si el repositorio no pasa la validación de coherencia.
+# Se activa por clon con: git config core.hooksPath .githooks
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+echo "🔎 Validando coherencia del repositorio antes de hacer push..."
+python3 scripts/validar_repo.py

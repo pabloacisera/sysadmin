@@ -1,0 +1,24 @@
+name: Validar contenido del repositorio
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar enlaces, estructura y coherencia
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ejecutar validador del repositorio
+        env:
+          VALIDAR_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 scripts/validar_repo.py --base "$VALIDAR_BASE"
