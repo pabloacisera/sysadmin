@@ -1,19 +1,40 @@
 # Guía de estudio: Administrador de Sistemas (SysAdmin)
 
-1. [Nociones Generales](./docs/sysadmin.md)
-2. [ITSM, ITIL y Gestión de Tickets](./docs/itsm.md)
-3. [Documentación](./docs/documentation.md)
-4. [Hardware y componentes físicos](./docs/hardware.md)
-5. [Glosario (canónico)](./docs/glosario.md)
+- [Glosario (canónico)](./docs/glosario.md)
+- [Estructura y reglas de organización](./ESTRUCTURA.md)
+
+__Módulo 1 — Fundamentos, hardware, sistemas y operación (Mes 1)__:
+
+- **Índice del módulo:** [docs/modulo1/README.md](./docs/modulo1/README.md)
+
+1. [Nociones generales de SysAdmin y alcance de infraestructura](./docs/modulo1/01-nociones-generales-sysadmin.md)
+2. [Electrónica y electricidad para SysAdmin](./docs/modulo1/02-electronica-y-electricidad.md)
+3. [Hardware de PC (componentes, firmware, diagnóstico y NIC)](./docs/modulo1/03-hardware-pc.md)
+4. [Red física: cables, medios y artefactos de red](./docs/modulo1/04-redes-fisicas.md)
+5. [Servidores](./docs/modulo1/05-servidores.md)
+6. [Sistemas operativos](./docs/modulo1/06-sistemas-operativos.md)
+7. [Instalación y arranque](./docs/modulo1/07-instalacion-y-arranque.md)
+8. [ITSM, ITIL y Gestión de Tickets](./docs/modulo1/08-itsm-itil-y-tickets.md)
+9. [Documentación](./docs/modulo1/09-documentacion.md)
+
+__Programa__:
+
+- [Programa SysAdmin N1 y N2 (8 meses) — versión actualizada (empleabilidad)](./docs/programa-sysadmin-n1-n2-8-meses-actualizado.md)
+- [Programa SysAdmin N1 y N2 (PDF actualizado v2)](./Programa_SysAdmin_N1_N2_8_Meses_actualizado_v2.pdf)
 
 __Guias__:
 
 - [Instalar programas locales y remotos](./docs/guides/software-installation.md)
 - [Auto-hospedaje de servicios web](./docs/guides/self-hosting-web-services.md)
 - [Resolver problemas de audio](./docs/guides/audio-troubleshooting.md)
-- [Despliegue de GLPI con Docker Compose](./docs/guides/despliegue_de_glpi_con_docker_compose.md)
+- [Método de troubleshooting (diagnóstico por capas)](./docs/guides/metodo-troubleshooting.md)
+- [Soporte de puesto Windows 10/11 (cliente)](./docs/guides/soporte-puesto-windows-10-11.md)
+- [Despliegue de GLPI con Docker Compose](./docs/guides/despliegue-de-glpi-con-docker-compose.md)
 - [Ruta de estudio GLPI 12 (N1–N2)](./docs/guides/sistema-glpi.md)
+- [Conceptos fundamentales de GLPI](./docs/glpi/conceptos-fundamentales.md)
+- [Red, puertos y DNS en Nextcloud (Snap)](./docs/guides/guia-nextcloud.md)
 - [Instalación y ejecución de QEMU/KVM](./docs/guides/config-exec-qemu.md)
+- [Implementar macvtap en QEMU/KVM (borrador consolidado)](./docs/guides/implementar-macvtap-qemu.md)
 - [Instalación y configuración de Samba](./docs/guides/instalacion-samba.md)
 - [Guía de instalación y ejecución de Tailscale](./docs/guides/guia-tailscale.md)
 - [Guía completa de ssh-keygen](./docs/guides/guia-ssh-keygen.md)
@@ -47,6 +68,8 @@ __Herramientas (tools)__:
 - [ShredOS](./tools/shredos.md)
 - [Super Grub2 Disk](./tools/supergrub.md)
 - [tar](./tools/tar.md)
+- [Git y GitHub CLI (manual)](./tools/git.md)
+- [Snap](./tools/snap.md)
 
 __Operaciones (ops)__:
 
