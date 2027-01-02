@@ -41,11 +41,17 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | DNS | Sistema que traduce nombres a direcciones IP. | `ejemplo.local` → IP. | IP |
 | Puerto (red) | Número que identifica un servicio dentro de un equipo. | 22 SSH, 80 HTTP, 443 HTTPS. | TCP/UDP, firewall |
 | TCP/UDP | Protocolos de transporte de red; TCP confirma entrega, UDP es más liviano. | HTTP usa TCP. | puerto (red) |
-| HTTP/HTTPS | Protocolo web; HTTPS es la versión cifrada. | Códigos 200/404/500. | puerto (red) |
+| HTTP/HTTPS | Protocolo web; HTTPS es la versión cifrada. | Códigos 200/404/500. | puerto (red), TLS, Nginx |
+| Nginx | Servidor web y proxy inverso de código abierto; también hace balanceo de carga y termina TLS. | Servir estáticos o reenviar a una app en `127.0.0.1:8080`. | proxy inverso, server block, HTTP/HTTPS |
+| Proxy inverso | Servidor intermediario que recibe peticiones de clientes y las reenvía a uno o más servicios internos; el cliente no habla directo con la app. | Nginx delante de `codium-server` en `127.0.0.1:8088`. | Nginx, HTTP/HTTPS |
+| Server block (bloque de servidor) | Bloque de configuración de Nginx que define cómo atender un sitio (dominio/puerto/raíz/proxy); equivalente a un virtual host. | Archivo en `/etc/nginx/sites-available/mi-sitio`. | Nginx, proxy inverso |
 | SSH | Acceso remoto seguro por consola a otro equipo. | `ssh usuario@host`. | clave SSH, puerto (red) |
 | Clave SSH | Par de claves para autenticarse sin contraseña (más seguro). | `ed25519`. | SSH |
 | Firewall | Filtro que permite o bloquea tráfico de red según reglas. | `ufw`, firewall de Windows. | puerto (red) |
-| NAT | Traducción de direcciones de red; suele ocultar IPs privadas detrás de una pública. | Router doméstico. | Tailscale |
+| NAT | Traducción de direcciones de red: cambia la IP de origen/destino de los paquetes (normalmente para que redes privadas salgan a internet detrás de una IP pública). | Router doméstico; QEMU modo `user`; `lxcbr0`. | PAT, DNAT, masquerade, Tailscale |
+| PAT | Traducción de direcciones de puertos (también *NAT de sobrecarga*): además de la IP cambia el puerto, permitiendo que muchos equipos compartan una sola IP pública. | Varios hosts saliendo por la misma IP del router. | NAT, masquerade |
+| DNAT | NAT de destino: reescribe la IP/puerto de destino para redirigir una conexión entrante hacia otro equipo/puerto. | `iptables -t nat -A PREROUTING ... -j DNAT --to-destination 10.0.3.100:80`. | NAT, PAT |
+| Masquerade (enmascaramiento) | Variante de NAT de origen (SNAT) donde la IP de salida se toma automáticamente de la interfaz; típico en bridges de contenedores/VMs. | `lxcbr0` dando salida a internet a contenedores. | NAT, PAT, bridge (puente de red) |
 | Tailscale | Red privada (VPN overlay) que conecta equipos de forma simple y segura. | Acceso por IP `100.x` / MagicDNS. | NAT, SSH, RDP |
 | MagicDNS | Resolución automática de nombres dentro de una red Tailscale (*tailnet*). | `nombre.tailXXXX.ts.net` en lugar de la IP `100.x`. | Tailscale, DNS |
 | RDP | Protocolo para ver y controlar el escritorio de otro equipo por red. | Usa el puerto TCP 3389; en Windows se abre con `mstsc`. | puerto (red), xrdp, FreeRDP |
@@ -78,9 +84,10 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | ITSM | Forma de organizar y gestionar servicios de TI (procesos, tickets, cambios). | ITIL/GLPI. | ticket, SLA |
 | GLPI | Herramienta web open source para tickets e inventario IT. | Mesa de ayuda + CMDB. | ITSM, ticket |
 | Docker | Plataforma para ejecutar aplicaciones en contenedores aislados. | Docker Engine + Compose. | contenedor, imagen |
-| Contenedor | Entorno aislado que empaqueta una app y sus dependencias. | Más liviano que una VM. | Docker, VM |
-| Imagen (contenedor) | Plantilla de solo lectura desde la que se crea un contenedor. | `mariadb:10.11`. | Docker |
-| Máquina virtual (VM) | Computadora simulada por software con su propio SO. | Más pesada que contenedor. | contenedor |
+| Contenedor | Entorno aislado que empaqueta una app y sus dependencias, compartiendo el kernel del host. | Más liviano que una VM. | Docker, VM, Contenedor de sistema |
+| Contenedor de sistema | Contenedor que se comporta como una "mini máquina Linux" (usuarios, procesos, red y servicios propios) pero **sin kernel propio**: comparte el kernel del host. | LXC: `lxc-create`/`lxc-start`. | Contenedor, LXC, namespace, cgroup |
+| Imagen (contenedor) | Plantilla de solo lectura desde la que se crea un contenedor. | `mariadb:10.11`. | Docker, Contenedor |
+| Máquina virtual (VM) | Computadora simulada por software con su propio SO y su propio kernel. | Más pesada que un contenedor. | Contenedor, hipervisor |
 | SMB/CIFS | Protocolo para compartir archivos/carpetas en red (Windows/Samba). | Unidad de red mapeada. | Samba, punto de montaje |
 | Samba | Servicio Linux que comparte archivos/impresoras usando SMB/CIFS. | Share para Windows. | SMB/CIFS |
 | Punto de montaje | Carpeta local donde se "conecta" un disco o recurso remoto para poder usarlo. | `/media/samba-shared`. | fstab, SMB/CIFS |
@@ -159,6 +166,13 @@ Glosario de referencia del curso (fuente única). Definiciones cortas, en lengua
 | Redfish | Estándar moderno de gestión remota de servidores sobre HTTPS/REST que complementa o reemplaza interfaces IPMI tradicionales. | Permite consultar sensores, estado y administrar el servidor remotamente. | BMC / IPMI, servidor |
 | macvtap | Driver del kernel Linux que crea interfaces virtuales con MAC propia directamente sobre una NIC física para VMs (expone `/dev/tapN` para QEMU), sin crear un bridge en el host. | VM con IP de la LAN y MAC propia sin tocar la IP del host; limitación: el host no se comunica con ella por defecto. | NIC (adaptador de red), dirección MAC, bridge (puente de red), TAP / TUN, libvirt / virsh |
 | MACVLAN | Tecnología del kernel Linux base de `macvtap` que permite crear varias interfaces virtuales con distinta MAC encima de una misma interfaz física. | `ip link add link enp3s0 name macvlan0 type macvlan mode bridge`. | macvtap, NIC (adaptador de red), dirección MAC |
-| Bridge (puente de red) | Switch virtual por software dentro del kernel Linux (`br0`) que une interfaces físicas y virtuales en la misma red de capa 2; la IP del host pasa a vivir en `br0`. | Asociar `enp3s0` a `br0` para que las VMs conectadas a `br0` reciban IP del router. | switch, TAP / TUN, macvtap, dirección MAC |
+| Bridge (puente de red) | Switch virtual por software dentro del kernel Linux (`br0`) que une interfaces físicas y virtuales en la misma red de capa 2; la IP del host pasa a vivir en `br0`. | Asociar `enp3s0` a `br0` para que las VMs conectadas a `br0` reciban IP del router; `lxcbr0` para contenedores LXC. | switch, TAP / TUN, macvtap, veth, dirección MAC |
 | TAP / TUN | Interfaces de red virtuales del kernel para programas en espacio de usuario: TAP transporta tramas de capa 2 (Ethernet) y TUN paquetes IP de capa 3. | QEMU conecta la NIC de una VM a una interfaz TAP o a un dispositivo `macvtap` (`/dev/tapN`). | bridge (puente de red), macvtap, trama (frame) |
 | libvirt / virsh | libvirt es la capa estándar de gestión de virtualización que usan KVM/QEMU; `virsh` es su herramienta de línea de comandos para crear, arrancar y configurar VMs. | `virsh list --all`, `virsh edit mi-vm`; en `macvtap` define `<interface type='direct'>`. | macvtap, bridge (puente de red), NAT |
+| veth (par Ethernet virtual) | Par de interfaces de red virtuales conectadas como un cable: lo que entra por un extremo sale por el otro; se usa para conectar un contenedor a un bridge. | LXC conecta el contenedor a `lxcbr0` con un par `veth`. | bridge (puente de red), Contenedor de sistema, namespace |
+| LXC | Herramienta de contenedores de sistema en Linux: crea entornos aislados que comparten el kernel del host (no son VMs). | `lxc-create -n web -t download -- -d debian -r trixie -a amd64`. | Contenedor de sistema, namespace, cgroup, veth |
+| Namespace (Linux) | Mecanismo del kernel que aísla lo que un proceso puede ver (PIDs, red, montajes, usuarios, hostname, etc.). Base del aislamiento de contenedores. | Un contenedor ve solo sus propios procesos y su propia IP. | Contenedor de sistema, cgroup, LXC |
+| cgroup (control group) | Mecanismo del kernel que limita y contabiliza recursos que un proceso puede consumir (CPU, RAM, E/S). | Limitar la RAM de un contenedor. | namespace, Contenedor de sistema, LXC |
+| Hipervisor | Software/capa que crea y ejecuta máquinas virtuales. Tipo 1 corre directo sobre el hardware; tipo 2 corre sobre un SO anfitrión. | Proxmox VE (tipo 1); QEMU/KVM sobre Linux. | Máquina virtual (VM), Proxmox VE, QEMU |
+| Virtualización anidada | Ejecutar un hipervisor/VM dentro de otra máquina virtual, de modo que la VM invitada pueda a su vez virtualizar. | Proxmox VE corriendo dentro de una VM de QEMU/KVM. | hipervisor, KVM, QEMU |
+| Proxmox VE | Plataforma de virtualización basada en Debian para administrar VMs (QEMU/KVM) y contenedores (LXC) desde web/CLI. | `https://IP:8006`, `pvenode`, `pct`, `qm`. | hipervisor, LXC, QEMU, Máquina virtual (VM) |

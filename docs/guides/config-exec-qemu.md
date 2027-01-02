@@ -2,7 +2,7 @@
 
 ## Metadatos
 * **Categoría:** `docs/guides/` · Virtualización / Laboratorio
-* **Relacionados:** [Herramienta: QEMU](../../tools/qemu.md), [Guía: Tailscale](./guia-tailscale.md)
+* **Relacionados:** [Herramienta: QEMU](../../tools/qemu.md), [Guía: LXC](./guia-lxc.md), [Proxmox VE dentro de QEMU/KVM](./guia-proxmox-qemu.md), [Implementar macvtap en QEMU/KVM](./implementar-macvtap-qemu.md), [Guía: Tailscale](./guia-tailscale.md)
 
 ---
 

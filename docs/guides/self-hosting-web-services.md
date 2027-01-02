@@ -1,5 +1,11 @@
 # Auto-hospedaje de servicios web en Debian (Systemd + Nginx/Caddy)
 
+## Metadatos
+* **Categoría:** `docs/guides/` · Servicios web / Auto-hospedaje
+* **Relacionados:** [Herramienta: Nginx](../../tools/nginx.md), [Guía: Instalación y configuración básica de Nginx](./guia-nginx.md)
+
+---
+
 ## Caso práctico: VSCodium Web con HTTPS y Systemd
 
 ### 1. Instalación y vinculación del binario

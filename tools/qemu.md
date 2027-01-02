@@ -15,3 +15,5 @@
 Docker comparte el kernel del host (contenedores); QEMU/KVM ejecuta un sistema operativo guest completo con su propio kernel (máquina virtual).
 
 **Siguiente lectura:** [Guía de instalación y ejecución de QEMU/KVM](../docs/guides/config-exec-qemu.md)
+
+**Relacionado:** [Guía de LXC](../docs/guides/guia-lxc.md), [Proxmox VE dentro de QEMU/KVM](../docs/guides/guia-proxmox-qemu.md), [Implementar macvtap en QEMU/KVM](../docs/guides/implementar-macvtap-qemu.md)
